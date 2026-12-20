@@ -1,0 +1,35 @@
+---
+import { site, navMain, ctaLabel, waLink, whatsappIsExternal } from "../config/site";
+const path = Astro.url.pathname;
+const isActive = (href: string) => href === "/k3/" ? path === "/k3/" || path.startsWith("/k3/artikel") : path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label={`${site.name}, beranda`}>
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="12" fill="#0B2545"></rect>
+        <path d="M20 45V35c0-7.2 5.2-12.6 12-12.6S44 27.8 44 35v10" fill="none" stroke="#F7F9FC" stroke-width="4" stroke-linecap="round"></path>
+        <path d="M16 45h32" stroke="#F4B400" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
+      <span class="brand__name">{site.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navigasi utama">
+      {navMain.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
+      ))}
+    </nav>
+
+    <a class="header-cta" href={waLink()} rel={whatsappIsExternal ? "noopener" : undefined} target={whatsappIsExternal ? "_blank" : undefined}>{ctaLabel}</a>
+
+    <details class="menu-details">
+      <summary aria-label="Buka menu">Menu</summary>
+      <div class="menu-details__panel">
+        {navMain.map((item) => <a href={item.href}>{item.label}</a>)}
+        <a href="/tentang/">Tentang</a>
+        <a href="/kontak/">Kontak</a>
+      </div>
+    </details>
+  </div>
+</header>

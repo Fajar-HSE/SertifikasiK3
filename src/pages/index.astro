@@ -1,0 +1,263 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, ctaLabel, waLink, whatsappIsExternal, navFooterPortal } from "../config/site";
+import { skema } from "../data/skema";
+import briefingCrew from "../assets/img/briefing-crew.jpg";
+
+const checks = [
+  { name: "Identitas pemilik", desc: "Nama, tanggal lahir, dan dokumen pendukung." },
+  { name: "Skema dan kualifikasi", desc: "Ruang lingkup kompetensi yang diajukan." },
+  { name: "Unit kompetensi", desc: "Unit yang dinilai beserta bukti pendukung." },
+  { name: "Asesor dan LSP", desc: "Asesor penilai serta LSP penerbit berlisensi." },
+  { name: "Nomor dan masa berlaku", desc: "Nomor blanko, tanggal terbit, dan akhir berlaku." },
+];
+
+const closeLinks = navFooterPortal.filter((item) => ["tentang", "redaksi", "kontak", "kredit", "disclaimer"].some((k) => item.href.includes(k)));
+---
+
+<BaseLayout
+  title="Portal Informasi Sertifikasi K3 Indonesia"
+  description="Portal informasi independen tentang skema, tahapan, dokumen, dan verifikasi sertifikasi kompetensi K3 di Indonesia. Bukan lembaga sertifikasi resmi."
+  landing={true}
+  jsonLd={[
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: site.name,
+      url: site.url,
+      inLanguage: site.lang,
+      description: site.description,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${site.url}/k3/artikel/?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+      email: site.email,
+      description: site.description,
+    },
+  ]}
+>
+  <div class="folio" data-folio aria-hidden="true">Halaman judul</div>
+
+  <!-- 1 · TITLE PAGE: paper ground, no media above the fold. -->
+  <section class="chapter chapter--paper" data-sc-act="flow" id="judul" data-chapter="Halaman judul">
+    <div class="chapter-inner title-page">
+      <div class="title-page__grid">
+        <div>
+          <p class="title-page__eyebrow">SertifikasiK3 · Edisi K3</p>
+          <h1 class="title-h1" data-sc-cue="0 1 0 0" data-sc-kinetic="lines">Pahami K3. Verifikasi kompetensinya.</h1>
+          <p class="title-lede">Portal informasi independen tentang skema, tahapan, dokumen, dan cara memeriksa sertifikat kompetensi keselamatan kerja.</p>
+          <p class="title-line">
+            <a href={waLink()} rel={whatsappIsExternal ? "noopener" : undefined} target={whatsappIsExternal ? "_blank" : undefined}>{ctaLabel}</a>
+            {" · "}Mulai dari <a href="#bab-1">bab pertama</a>.
+          </p>
+        </div>
+        <div class="title-art" aria-label="Daftar isi">
+          <div class="plane plane--back" data-sc-parallax="-0.6" aria-hidden="true"></div>
+          <div class="plane plane--mid" data-sc-parallax="0.2" aria-hidden="true"></div>
+          <div class="plane plane--front" data-sc-parallax="0.45">
+            <p class="plane__label">Daftar isi</p>
+            <ol class="plane__list">
+              <li><span>01</span><span>Yang diakui sertifikat</span></li>
+              <li><span>02</span><span>Empat tahap pengakuan</span></li>
+              <li><span>03</span><span>Jeda sebelum memeriksa</span></li>
+              <li><span>04</span><span>Berkas kompetensi</span></li>
+              <li><span>05</span><span>Peta enam skema</span></li>
+            </ol>
+            <p class="plane__foot">Portal informasi independen. Bukan lembaga sertifikasi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · RECOGNITION: media in its own column, wipe at the chapter boundary. -->
+  <section class="chapter chapter--paper" data-sc-act="flow" id="bab-1" data-chapter="Bab 1 · Pengakuan">
+    <div class="chapter-inner chapter-pad">
+      <div class="media-split">
+        <div class="sc-stack" data-sc-in data-sc-stagger="70">
+          <h2 class="chapter-h2">Yang diakui bukan sekadar mengikuti pelatihan.</h2>
+          <p class="chapter-copy">Sertifikat kompetensi K3 adalah pengakuan bahwa seseorang telah dinilai terhadap unit kompetensi tertentu. Ada pula dokumen kewenangan dari instansi untuk peran tertentu. Keduanya sering disebut sertifikat K3, tetapi penerbit dan dasarnya bisa berbeda.</p>
+          <p class="chapter-copy">Sebelum mendaftar, kenali nama dokumennya, siapa yang menerbitkan, dan bagaimana cara memeriksanya. Tiga pertanyaan itu lebih berguna daripada janji lulus pasti.</p>
+          <p><a href="/k3/artikel/apa-itu-sertifikasi-k3/">Baca dasar sertifikasi K3</a></p>
+        </div>
+        <figure style="margin:0" data-sc-reveal="up" data-sc-reveal-at="0.12 0.55">
+          <div class="media-frame">
+            <img
+              src={briefingCrew.src}
+              width={briefingCrew.width}
+              height={briefingCrew.height}
+              alt="Seorang pengawas lapangan memberi pengarahan keselamatan kepada pekerja di lokasi proyek."
+              data-sc-parallax="0.9"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="media-caption">Ilustrasi pengarahan keselamatan di lokasi kerja. Foto: Oregon Department of Transportation, CC BY 2.0. Rincian di halaman kredit.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · CONTROL: hard cut to navy, the ledger assembles. -->
+  <section class="chapter ground-navy" data-sc-act="flow" id="bab-2" data-chapter="Bab 2 · Empat tahap">
+    <div class="chapter-inner chapter-pad">
+      <p class="chapter-label">Bab 2 · Alur</p>
+      <h2 class="chapter-h2" data-sc-cue="0.06 0.82 0.24 0.16" data-sc-kinetic="lines">Empat tahap menuju pengakuan kompetensi.</h2>
+      <ol class="step-ledger" data-sc-in data-sc-stagger="80">
+        <li><span class="step-n">A</span><div><strong>Pastikan kebutuhan Anda</strong><span>Tentukan peran dan sektor kerja, lalu cocokkan dengan ruang lingkup skema yang tersedia.</span></div></li>
+        <li><span class="step-n">B</span><div><strong>Siapkan persyaratan peserta</strong><span>Identitas, jenjang pendidikan, pengalaman, dan bukti pelatihan bila skema mensyaratkannya.</span></div></li>
+        <li><span class="step-n">C</span><div><strong>Ikuti penilaian oleh asesor</strong><span>Uji dapat berupa tertulis, wawancara, observasi praktik, atau penilaian portofolio.</span></div></li>
+        <li><span class="step-n">D</span><div><strong>Periksa dokumen yang diterbitkan</strong><span>Cocokkan nomor sertifikat, nama, skema, penerbit, dan masa berlaku di kanal resmi.</span></div></li>
+      </ol>
+      <p class="chapter-copy" style="margin-top:2rem"><a href="/k3/alur-sertifikasi/">Lihat alur lengkap dan dokumen yang perlu disiapkan</a></p>
+    </div>
+  </section>
+
+  <!-- 4 · AUTHORED SILENCE: one sentence, one viewport, no media. -->
+  <section class="chapter chapter--white" data-sc-act="flow" id="bab-3" data-chapter="Bab 3 · Jeda">
+    <div class="chapter-inner pause-page">
+      <div class="pause-inner" data-sc-in>
+        <div class="pause-rule" aria-hidden="true"></div>
+        <h2>Lima kolom menentukan apakah berkas Anda benar.</h2>
+        <p>Berhenti sejenak. Di bab berikutnya, Anda akan melihat kolom-kolom itu menyala satu per satu sebelum berkas dinyatakan lengkap.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · PEAK: bespoke dossier inspection. Own data attributes, engine untouched. -->
+  <section class="chapter ground-navy" id="bab-4" data-sc-act="pin" data-sc-span="3.6" data-chapter="Bab 4 · Berkas kompetensi">
+    <div class="dossier-stage" data-sc-stage id="dossier-stage" data-sc-verify-state="rows:0/stamp:0">
+      <div class="dossier-sheet">
+        <div class="dossier-sheet__top">
+          <div>
+            <p>Berkas kompetensi · ilustrasi</p>
+            <h2>Pemeriksaan lima kolom</h2>
+          </div>
+          <p style="color:#5A6A80;letter-spacing:0;text-transform:none;font-weight:500">Lembar kerja redaksi</p>
+        </div>
+        <p class="dossier-sheet__hint">Dokumen menjadi lengkap saat semua kolom cocok. Gerak halaman memeriksa kolom demi kolom.</p>
+        <ul class="check-list" id="check-list">
+          {checks.map((check) => (
+            <li class="check-row" data-state="todo" data-check-row>
+              <span class="check-row__box" aria-hidden="true"></span>
+              <span><span class="check-row__name">{check.name}</span><span class="check-row__desc">{check.desc}</span></span>
+              <span class="check-row__status">Menunggu</span>
+            </li>
+          ))}
+        </ul>
+        <p class="dossier-note">Ilustrasi ini tidak menerbitkan sertifikat dan bukan hasil pemeriksaan resmi. Pengakuan kompetensi hanya diberikan oleh LSP berlisensi BNSP.</p>
+        <div class="dossier-stamp" data-stamp aria-hidden="true"><span>LENGKAP<small>ILUSTRASI</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · RANGE: lateral travel reads as choice, not ranking. -->
+  <section class="chapter chapter--paper" data-sc-act="pan" data-sc-span="3" data-chapter="Bab 5 · Peta skema">
+    <div class="rail-stage" data-sc-stage>
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail__lead sc-stack">
+          <h2>Enam skema, bukan urutan kepentingan.</h2>
+          <p>Pilih berdasarkan peran dan lingkungan kerja Anda. Rincian, persyaratan, dan tautan artikel ada di halaman skema.</p>
+        </div>
+        {skema.map((item, i) => (
+          <article class="rail__item" style={`--rail-enter:${(0.14 + i * 0.1).toFixed(2)}`}>
+            <div>
+              <p class="rail-scope">{item.sektor}</p>
+              <h3>{item.nama}</h3>
+              <p>{item.ringkas}</p>
+            </div>
+            <a href={`/k3/jenis-sertifikasi/#${item.id}`} tabindex="-1">Lihat rincian skema</a>
+          </article>
+        ))}
+        <div class="rail__end">
+          <p>Setiap LSP menetapkan unit kompetensi, metode uji, dan persyaratan peserta sesuai ruang lingkup lisensinya. Periksa kembali sebelum mendaftar.</p>
+          <p style="margin-top:1rem"><a href="/k3/jenis-sertifikasi/" tabindex="-1">Buka daftar lengkap</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · COLOPHON: last element on the page, one-value cue that holds. -->
+  <section class="chapter ground-navy" id="kolofon" data-sc-act="flow" data-chapter="Kolofon">
+    <div class="chapter-inner colophon-page" data-sc-cue="0.02">
+      <div class="colophon-inner">
+        <h2 class="colophon-title">SertifikasiK3 adalah portal informasi, bukan lembaga sertifikasi.</h2>
+        <p class="colophon-line">
+          Kami membantu Anda membaca peta sertifikasi K3 dan menemukan kanal verifikasi resmi.
+          {" "}Pertanyaan tentang skema dapat disampaikan lewat <a href={waLink()} rel={whatsappIsExternal ? "noopener" : undefined} target={whatsappIsExternal ? "_blank" : undefined}>{ctaLabel}</a>.
+        </p>
+        <nav class="colophon-links" aria-label="Tautan penutup">
+          {closeLinks.map((item) => <a href={item.href}>{item.label}</a>)}
+          <a href="/k3/">Ruang K3</a>
+          <a href="/k3/jenis-sertifikasi/">Skema K3</a>
+          <a href="/k3/direktori/">Direktori verifikasi</a>
+        </nav>
+        <div class="colophon-base">
+          <span>{site.name} · {site.domain}</span>
+          <span>Portal informasi independen. Tidak menerbitkan sertifikat, tidak menetapkan biaya.</span>
+          <span>© {new Date().getFullYear()}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline src="/scrollcraft/scrollcraft.js"></script>
+<script is:inline>
+  (function () {
+    if (window.ScrollCraft && window.ScrollCraft.mount) window.ScrollCraft.mount(document.body);
+
+    var folio = document.querySelector("[data-folio]");
+    var chapters = Array.prototype.slice.call(document.querySelectorAll("[data-chapter]"));
+    var stage = document.getElementById("dossier-stage");
+    var act = document.getElementById("bab-4");
+    var rows = Array.prototype.slice.call(document.querySelectorAll("[data-check-row]"));
+    var stamp = document.querySelector("[data-stamp]");
+    var thresholds = [0.1, 0.28, 0.46, 0.64, 0.82];
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var clamp01 = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var lastLabel = "";
+
+    function frame() {
+      var vh = window.innerHeight;
+      var label = chapters.length ? chapters[0].getAttribute("data-chapter") : "";
+      for (var c = 0; c < chapters.length; c++) {
+        if (chapters[c].getBoundingClientRect().top <= vh * 0.45) label = chapters[c].getAttribute("data-chapter");
+      }
+      if (folio && label !== lastLabel) { folio.textContent = label; lastLabel = label; }
+
+      if (act && stage && rows.length) {
+        var p = parseFloat(getComputedStyle(act).getPropertyValue("--sc-p")) || 0;
+        var n = 0;
+        for (var r = 0; r < thresholds.length; r++) if (p >= thresholds[r]) n = r + 1;
+        for (var i = 0; i < rows.length; i++) {
+          var state = i < n ? "ok" : "todo";
+          if (rows[i].getAttribute("data-state") !== state) rows[i].setAttribute("data-state", state);
+          var box = rows[i].querySelector(".check-row__box");
+          var status = rows[i].querySelector(".check-row__status");
+          if (box) box.textContent = state === "ok" ? "\u2713" : "";
+          if (status) status.textContent = state === "ok" ? "Tercocokkan" : "Menunggu";
+        }
+        var sp = clamp01((p - 0.86) / 0.12);
+        if (stamp) {
+          stamp.style.opacity = sp.toFixed(3);
+          stamp.style.transform = reduce
+            ? "rotate(-8deg)"
+            : "translate3d(0," + ((1 - sp) * -54).toFixed(1) + "px,0) rotate(" + (-8 - (1 - sp) * 8).toFixed(1) + "deg)";
+        }
+        var signature = "rows:" + n + "/stamp:" + (sp > 0.98 ? 1 : 0);
+        if (stage.getAttribute("data-sc-verify-state") !== signature) stage.setAttribute("data-sc-verify-state", signature);
+        if (sp > 0.98) stage.setAttribute("data-sc-verify-hold", "true");
+        else stage.removeAttribute("data-sc-verify-hold");
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>

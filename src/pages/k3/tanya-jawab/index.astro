@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import { faqGroups, semuaFaq } from "../../../data/faq";
+
+const faqLd = semuaFaq.map((item) => ({
+  "@type": "Question",
+  name: item.pertanyaan,
+  acceptedAnswer: { "@type": "Answer", text: item.jawaban.join(" ") },
+}));
+---
+
+<BaseLayout
+  title="Tanya Jawab Sertifikasi K3"
+  description="Jawaban atas pertanyaan umum tentang sertifikasi K3, syarat peserta, LSP dan BNSP, masa berlaku, verifikasi sertifikat, serta batas peran portal ini."
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    name: "Tanya Jawab Sertifikasi K3",
+    url: "https://sertifikasik3.my.id/k3/tanya-jawab/",
+    mainEntity: faqLd,
+  }}
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Ruang K3", href: "/k3/" }, { label: "Tanya jawab" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">15 pertanyaan</p>
+      <h1>Pertanyaan yang paling sering muncul.</h1>
+      <p>Kami mengumpulkan pertanyaan yang biasa muncul saat seseorang mulai mencari informasi sertifikasi K3. Jawaban berikut adalah ringkasan, bukan pengganti ketentuan resmi dari LSP atau regulator.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    {faqGroups.map((group) => (
+      <section class="page-section">
+        <h2>{group.label}</h2>
+        <p class="lede">{group.ringkas}</p>
+        <div style="margin-top:1.5rem">
+          {group.items.map((item) => (
+            <article class="faq-item">
+              <h3>{item.pertanyaan}</h3>
+              {item.jawaban.map((p) => <p>{p}</p>)}
+              {item.tautan && item.tautan.length > 0 && (
+                <div class="faq-links">
+                  {item.tautan.map((link) => <a href={link.href}>{link.label}</a>)}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="page-section note-box">
+      <p><strong>Batas peran.</strong> SertifikasiK3 adalah portal informasi independen. Kami tidak menerbitkan sertifikat, tidak menjadi LSP, tidak mewakili BNSP atau instansi pemerintah, dan tidak menetapkan biaya pelatihan. Lihat <a href="/disclaimer/">disclaimer lengkap</a>.</p>
+    </section>
+  </div>
+
+  <CtaBand text="Pertanyaan Anda tidak ada di daftar ini? Tanyakan kepada redaksi portal." />
+</BaseLayout>

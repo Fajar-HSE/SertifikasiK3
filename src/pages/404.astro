@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { navMain } from "../config/site";
+---
+
+<BaseLayout title="Halaman tidak ditemukan" description="Halaman yang Anda cari tidak tersedia di SertifikasiK3." noindex={true}>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <p class="eyebrow" style="margin-top:1.5rem">404</p>
+      <h1>Halaman ini tidak tersedia.</h1>
+      <p>Mungkin alamatnya berubah, atau tautan yang Anda ikuti sudah usang. Anda dapat kembali ke beranda atau membuka ruang K3.</p>
+      <p style="margin-top:1.5rem"><a href="/">Kembali ke beranda</a> · <a href="/k3/">Buka ruang K3</a></p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <section class="page-section">
+      <h2>Tautan yang sering dicari</h2>
+      <ul class="index-list">
+        {navMain.map((item, i) => (
+          <li><a href={item.href}><span class="idx">{String(i + 1).padStart(2, "0")}</span><span class="idx-title">{item.label}</span><span class="idx-note">{item.href}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

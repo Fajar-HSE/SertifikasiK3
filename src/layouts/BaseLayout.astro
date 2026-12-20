@@ -1,0 +1,124 @@
+---
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import { site } from "../config/site";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  type?: "website" | "article";
+  jsonLd?: unknown;
+  landing?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
+  publishedTime?: Date | string;
+  modifiedTime?: Date | string;
+}
+
+const {
+  title,
+  description = site.description,
+  canonical,
+  type = "website",
+  jsonLd,
+  landing = false,
+  noindex = false,
+  ogImage: ogImagePath = site.ogImage,
+  ogImageAlt = site.name,
+  publishedTime,
+  modifiedTime,
+} = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const canonicalUrl = canonical ?? new URL(path + (path === "/" ? "" : "/"), site.url).toString();
+const ogImage = new URL(ogImagePath, site.url).toString();
+const isoDate = (value: Date | string | undefined) =>
+  value ? new Date(value).toISOString() : undefined;
+const ld =
+  jsonLd === undefined
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: site.name,
+          url: site.url,
+          description: site.description,
+          email: site.email,
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: site.name,
+          url: site.url,
+          inLanguage: site.lang,
+        },
+      ]
+    : Array.isArray(jsonLd)
+      ? jsonLd
+      : [jsonLd];
+const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={site.themeColor} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1"} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {landing && <link rel="stylesheet" href="/scrollcraft/scrollcraft.css" />}
+    <link rel="alternate" hreflang="id" href={canonicalUrl} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content={site.locale} />
+    {type === "article" && isoDate(publishedTime) && (
+      <meta property="article:published_time" content={isoDate(publishedTime)} />
+    )}
+    {type === "article" && isoDate(modifiedTime) && (
+      <meta property="article:modified_time" content={isoDate(modifiedTime)} />
+    )}
+    {site.twitterHandle && <meta name="twitter:site" content={`@${site.twitterHandle.replace(/^@/, "")}`} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <script type="application/ld+json" set:html={ldJson} />
+    {site.analyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token": "${site.analyticsToken}"}`}
+      ></script>
+    )}
+  </head>
+  <body class={landing ? "landing" : undefined}>
+    <a class="skip-link" href="#main">Lewati ke isi utama</a>
+    {!landing && <Header />}
+    <main id="main">
+      <slot />
+    </main>
+    {!landing && <Footer />}
+  </body>
+</html>

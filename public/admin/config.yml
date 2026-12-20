@@ -1,0 +1,26 @@
+backend:
+  name: github
+  repo: GANTI_USERNAME_GITHUB/GANTI_NAMA_REPO
+  branch: main
+  base_url: https://GANTI_DOMAIN_KAMU.com
+  auth_endpoint: api/auth
+
+media_folder: "src/assets/img"
+public_folder: ""
+
+collections:
+  - name: "artikel"
+    label: "Artikel K3"
+    folder: "src/content/artikel"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Judul Artikel", name: "title", widget: "string"}
+      - {label: "Deskripsi Singkat", name: "description", widget: "text"}
+      - {label: "Tanggal Terbit", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", time_format: false}
+      - {label: "Tanggal Diperbarui", name: "updatedDate", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: false}
+      - {label: "Kategori", name: "kategori", widget: "string", default: "Dasar K3"}
+      - {label: "Gambar Utama", name: "hero", widget: "image"}
+      - {label: "Deskripsi Gambar (Alt)", name: "heroAlt", widget: "string"}
+      - {label: "Kredit Gambar", name: "heroCredit", widget: "string", required: false}
+      - {label: "Isi Artikel", name: "body", widget: "markdown"}

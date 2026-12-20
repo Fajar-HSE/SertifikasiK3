@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { site } from "../../config/site";
+import { semuaFaq } from "../../data/faq";
+import { semuaArtikel } from "../../lib/artikel";
+
+const artikel = await semuaArtikel();
+---
+
+<BaseLayout
+  title="Redaksi"
+  description="Kebijakan redaksi SertifikasiK3: sumber informasi, cara kami merangkum regulasi, pembaruan artikel, dan batas tanggung jawab."
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Redaksi" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Kebijakan redaksi</p>
+      <h1>Kami merangkum, lalu menunjuk ke sumbernya.</h1>
+      <p>Setiap artikel di {site.name} ditulis dengan tujuan membantu pembaca menemukan informasi resmi, bukan menggantikannya.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <section class="page-section">
+      <h2>Prinsip penulisan</h2>
+      <ul>
+        <li><strong>Berpegang pada sumber.</strong> Kami mengutip naskah regulasi, laman resmi lembaga, atau kanal verifikasi yang dapat diakses pembaca.</li>
+        <li><strong>Tidak mengarang angka.</strong> Kami tidak memakai statistik, biaya, atau jadwal yang tidak dapat kami telusuri ke sumbernya.</li>
+        <li><strong>Memisahkan fakta dan penjelasan.</strong> Ketentuan resmi dibedakan dari ringkasan atau saran redaksi.</li>
+        <li><strong>Menjaga batas peran.</strong> Kami tidak menulis seolah-olah portal ini berwenang menerbitkan sertifikat.</li>
+      </ul>
+    </section>
+
+    <section class="page-section">
+      <h2>Sumber yang kami pakai</h2>
+      <p>Naskah Peraturan Pemerintah Nomor 50 Tahun 2012 di Jaringan Dokumentasi dan Informasi Hukum Nasional serta arsip JDIH BPK, laman resmi BNSP untuk verifikasi sertifikat, laman Kementerian Ketenagakerjaan, dan laman resmi ISO untuk standar sistem manajemen. Daftar tautan lengkap ada di <a href="/k3/direktori/">direktori verifikasi</a>.</p>
+    </section>
+
+    <section class="page-section">
+      <h2>Pembaruan dan koreksi</h2>
+      <p>Setiap artikel mencantumkan tanggal terbit dan tanggal pembaruan. Bila ketentuan berubah atau pembaca melaporkan kesalahan, kami memperbarui tulisan dan tanggalnya. Koreksi dapat disampaikan melalui <a href="/kontak/">halaman kontak</a>.</p>
+    </section>
+
+    <section class="page-section">
+      <h2>Cakupan saat ini</h2>
+      <div class="two-col">
+        <div>
+          <p><strong>{artikel.length} artikel</strong> tentang dasar sertifikasi K3, alur AK3 Umum, perbandingan skema, SMK3 dan ISO 45001, serta ringkasan PP 50/2012.</p>
+        </div>
+        <div>
+          <p><strong>{semuaFaq.length} pertanyaan</strong> dalam tanya jawab, dikelompokkan menjadi dasar, proses, verifikasi, dan tentang portal.</p>
+        </div>
+      </div>
+      <p style="margin-top:1rem">Topik lingkungan dan teknologi informasi direncanakan menyusul sebagai bagian lain dari portal.</p>
+    </section>
+
+    <section class="page-section note-box">
+      <p><strong>Tim redaksi.</strong> {site.editorialTeam}. Kami dapat dihubungi melalui <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </section>
+  </div>
+
+  <CtaBand />
+</BaseLayout>

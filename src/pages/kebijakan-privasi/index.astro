@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { site } from "../../config/site";
+
+const sections = [
+  {
+    judul: "Informasi yang kami kumpulkan",
+    isi: "Portal ini tidak menyediakan akun pengguna, formulir pendaftaran, atau layanan pengumpulan data sertifikat. Informasi teknis standar seperti alamat IP dan agent browser dapat dicatat secara otomatis oleh penyelenggara hosting untuk keperluan keamanan dan statistik agregat.",
+  },
+  {
+    judul: "Analitik",
+    isi: site.analyticsToken
+      ? "Kami menggunakan Cloudflare Web Analytics untuk statistik agregat tanpa pelacakan lintas situs. Pengukuran ini tidak menyimpan informasi identitas pribadi."
+      : "Saat ini kami tidak memuat alat analitik pihak ketiga di portal ini. Bila analitik ditambahkan, kami akan memperbarui halaman ini dan menggunakan pengukuran agregat.",
+  },
+  {
+    judul: "Tautan eksternal",
+    isi: "Tautan ke situs resmi BNSP, Kementerian Ketenagakerjaan, regulator sektor, dan pengelola standar mengarah ke domain yang kami tidak kendalikan. Kebijakan privasi masing-masing situs berlaku setelah Anda meninggalkan portal ini.",
+  },
+  {
+    judul: "Surel dan pesan",
+    isi: "Jika Anda menghubungi redaksi melalui surel atau WhatsApp, pesan Anda digunakan untuk menjawab pertanyaan. Jangan mengirim nomor identitas, nomor sertifikat, atau dokumen pribadi lain. Kami tidak meminta data tersebut.",
+  },
+  {
+    judul: "Penyimpanan dan penghapusan",
+    isi: "Kami tidak menyimpan data pribadi yang dikirim melalui portal. Korespondensi yang Anda kirimkan berada pada layanan surel atau pesan yang Anda gunakan, dan tunduk pada kebijakan penyedia layanan tersebut.",
+  },
+  {
+    judul: "Perubahan kebijakan",
+    isi: "Pembaruan kebijakan akan dicantumkan pada halaman ini. Tanggal pembaruan mengikuti tanggal perubahan yang kami catat.",
+  },
+];
+---
+
+<BaseLayout
+  title="Kebijakan Privasi"
+  description="Kebijakan privasi portal SertifikasiK3: data yang dikumpulkan, analitik, tautan eksternal, dan cara menghubungi redaksi."
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Kebijakan privasi" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Privasi</p>
+      <h1>Kami tidak meminta data sertifikat Anda.</h1>
+      <p>Portal ini adalah situs informasi. Kami tidak menyediakan akun, tidak memproses sertifikat, dan tidak menyimpan dokumen pribadi.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    {sections.map((item) => (
+      <section class="page-section">
+        <h2>{item.judul}</h2>
+        <p>{item.isi}</p>
+      </section>
+    ))}
+
+    <section class="page-section note-box">
+      <p><strong>Pertanyaan privasi?</strong> Hubungi redaksi melalui <a href={`mailto:${site.email}`}>{site.email}</a>. Baca juga <a href="/disclaimer/">disclaimer</a> untuk batas peran portal.</p>
+    </section>
+  </div>
+
+  <CtaBand />
+</BaseLayout>

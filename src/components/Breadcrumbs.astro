@@ -1,0 +1,40 @@
+---
+import { site } from "../config/site";
+
+interface Props {
+  items: { label: string; href?: string }[];
+}
+const { items } = Astro.props;
+
+const chain = [{ label: "Beranda", href: "/" }, ...items];
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: chain.map((item, i) => {
+    const node: { "@type": string; position: number; name: string; item?: string } = {
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.label,
+    };
+    if (item.href && i < chain.length - 1) node.item = new URL(item.href, site.url).toString();
+    return node;
+  }),
+};
+const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
+---
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Beranda</a></li>
+    {items.map((item, i) => (
+      <li>
+        {item.href && i < items.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+  <script type="application/ld+json" set:html={ldJson} />
+</nav>

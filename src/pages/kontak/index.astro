@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { site, ctaLabel, waLink, whatsappReady, mailLink } from "../../config/site";
+---
+
+<BaseLayout
+  title="Kontak"
+  description="Cara menghubungi redaksi SertifikasiK3 untuk pertanyaan tentang skema, dokumen, dan informasi sertifikasi kompetensi K3."
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Kontak" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Hubungi redaksi</p>
+      <h1>Ajukan pertanyaan, bukan data sertifikat.</h1>
+      <p>Kami membantu menjelaskan arah informasi dan menunjukkan kanal resmi. Jangan kirim nomor sertifikat, nomor identitas, atau dokumen pribadi lain ke portal ini.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <section class="page-section two-col">
+      <div>
+        <h2>Saluran yang tersedia</h2>
+        <ul>
+          <li>
+            Surel: <a href={mailLink()}>{site.email}</a>
+          </li>
+          <li>
+            WhatsApp: {whatsappReady
+              ? <a href={waLink()} target="_blank" rel="noopener">{ctaLabel}</a>
+              : <span>Nomor WhatsApp resmi belum diumumkan. Gunakan surel di atas.</span>}
+          </li>
+        </ul>
+        <p>Jika Anda memiliki pertanyaan tentang skema tertentu, sertakan nama skema dan peran kerja Anda agar jawaban lebih tepat.</p>
+      </div>
+      <div>
+        <h2>Yang tidak dapat kami bantu</h2>
+        <ul>
+          <li>Menerbitkan, memperpanjang, atau membatalkan sertifikat.</li>
+          <li>Menentukan biaya pelatihan, jadwal uji, atau hasil penilaian asesor.</li>
+          <li>Menggantikan verifikasi resmi BNSP atau keputusan regulator sektor.</li>
+          <li>Menerima dokumen identitas dan data pribadi sensitif melalui portal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page-section note-box">
+      <p><strong>Untuk verifikasi sertifikat,</strong> gunakan layanan resmi BNSP. Tautan tersedia di <a href="/k3/direktori/">direktori verifikasi</a>. Portal ini tidak menyimpan hasil pengecekan Anda.</p>
+    </section>
+  </div>
+
+  <CtaBand text="Pertanyaan umum mungkin sudah terjawab di halaman tanya jawab." />
+</BaseLayout>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SertifikasiK3">
+  <rect width="64" height="64" rx="12" fill="#0B2545"/>
+  <path d="M16 45h32" stroke="#F7F9FC" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 45V35c0-7.2 5.2-12.6 12-12.6S44 27.8 44 35v10" fill="none" stroke="#F7F9FC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 22.4V15" stroke="#F4B400" stroke-width="4" stroke-linecap="round"/>
+  <path d="M16 45h32" stroke="#F4B400" stroke-width="2" stroke-linecap="round"/>
+  <path d="M26 52h12" stroke="#F7F9FC" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+</svg>

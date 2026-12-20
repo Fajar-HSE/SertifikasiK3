@@ -1,0 +1,40 @@
+---
+import { site, navFooterPortal, navFooterK3, ctaLabel, waLink, whatsappIsExternal } from "../config/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__grid">
+      <div>
+        <h2>Tentang portal</h2>
+        <p>
+          {site.name} adalah portal informasi independen. Kami tidak menerbitkan sertifikat, bukan lembaga
+          sertifikasi profesi, dan tidak mewakili BNSP atau instansi pemerintah.
+        </p>
+        <p style="margin-top:0.8rem">
+          <a href={waLink()} rel={whatsappIsExternal ? "noopener" : undefined} target={whatsappIsExternal ? "_blank" : undefined}>{ctaLabel}</a>
+          {' · '}
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+      <div>
+        <h2>Ruang K3</h2>
+        <ul>
+          {navFooterK3.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Informasi situs</h2>
+        <ul>
+          {navFooterPortal.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <span>© {year} {site.name}. Portal informasi independen.</span>
+      <span>Domain: {site.domain}</span>
+      <a href="/disclaimer/">Baca disclaimer lengkap</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import ArticleCard from "../../../components/ArticleCard.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import { semuaArtikel, formatTanggal } from "../../../lib/artikel";
+
+const artikel = await semuaArtikel();
+const kategori = [...new Set(artikel.map((a) => a.data.kategori))];
+---
+
+<BaseLayout
+  title="Artikel K3"
+  description="Bacaan tentang dasar sertifikasi K3, syarat dan alur AK3 Umum, perbandingan skema, SMK3, ISO 45001, dan ringkasan PP 50/2012."
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Ruang K3", href: "/k3/" }, { label: "Artikel" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Bacaan</p>
+      <h1>Artikel tentang K3 dan sertifikasinya.</h1>
+      <p>Tulisan panjang yang disusun dari sumber resmi dan praktik umum. Setiap artikel menunjuk ke regulasi atau kanal verifikasi yang dapat Anda periksa sendiri.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <section class="page-section">
+      <p class="eyebrow">Topik</p>
+      <p style="color:#4A5C75">{kategori.join(" · ")}</p>
+    </section>
+
+    <section class="page-section">
+      <div class="entry-grid">
+        {artikel.map((item) => (
+          <ArticleCard
+            title={item.data.title}
+            href={`/k3/artikel/${item.id}/`}
+            meta={`${item.data.kategori} · ${formatTanggal(item.data.pubDate)}`}
+            summary={item.data.description}
+          />
+        ))}
+      </div>
+    </section>
+
+    <section class="page-section note-box">
+      <p><strong>Kebijakan redaksi.</strong> Kami tidak mengarang statistik, biaya, atau jadwal. Bila suatu informasi berubah, artikel diperbarui dan tanggal pembaruan dicantumkan.</p>
+    </section>
+  </div>
+
+  <CtaBand text="Ingin topik tertentu dibahas? Tanyakan kepada redaksi portal." />
+</BaseLayout>

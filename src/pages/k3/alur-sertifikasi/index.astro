@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+
+const langkah = [
+  {
+    n: "01",
+    judul: "Tentukan kebutuhan dan peran",
+    isi: "Mulai dari dokumen yang diminta pemberi kerja atau regulator sektor. Apakah yang dibutuhkan sertifikat kompetensi, sertifikat pelatihan, atau surat kewenangan? Tanpa ini, Anda berisiko memilih skema yang tidak relevan.",
+  },
+  {
+    n: "02",
+    judul: "Pilih skema dan LSP",
+    isi: "Cocokkan ruang lingkup skema dengan bidang kerja. Pastikan LSP memiliki lisensi BNSP untuk skema tersebut dan bersedia menjelaskan unit kompetensi serta metode uji.",
+  },
+  {
+    n: "03",
+    judul: "Siapkan dokumen persyaratan",
+    isi: "Identitas, bukti pendidikan, bukti pengalaman kerja, dan bukti pelatihan bila diminta. Simpan salinan dan cocokkan nama serta tanggal di setiap dokumen.",
+  },
+  {
+    n: "04",
+    judul: "Ikuti jalur persiapan bila perlu",
+    isi: "Sebagian skema memasukkan pelatihan sebagai bagian dari jalur. Ada pula jalur pengakuan kompetensi sebelumnya atau uji langsung bagi peserta yang memenuhi syarat pengalaman.",
+  },
+  {
+    n: "05",
+    judul: "Jalani penilaian asesor",
+    isi: "Penilaian dapat berupa uji tertulis, wawancara, observasi praktik, penilaian portofolio, atau kombinasi. Asesor kompetensi adalah pihak yang berwenang menilai, bukan sekadar pelatih di kelas.",
+  },
+  {
+    n: "06",
+    judul: "Verifikasi dokumen yang diterbitkan",
+    isi: "Periksa nomor sertifikat atau blanko melalui layanan resmi BNSP. Cocokkan nama pemilik, skema, LSP penerbit, dan masa berlaku. Simpan bukti pemeriksaan bila diperlukan.",
+  },
+];
+---
+
+<BaseLayout
+  title="Alur Sertifikasi K3"
+  description="Tahapan sertifikasi kompetensi K3 dari menentukan kebutuhan hingga memverifikasi sertifikat di kanal resmi BNSP."
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Ruang K3", href: "/k3/" }, { label: "Alur sertifikasi" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Kerangka kerja</p>
+      <h1>Enam tahapan, satu dokumen yang bisa diperiksa.</h1>
+      <p>Alur di bawah ini adalah kerangka umum. Rincian persyaratan, metode uji, dan biaya ditetapkan oleh LSP sesuai skema yang dipilih.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <section class="page-section">
+      <ol class="index-list">
+        {langkah.map((item) => (
+          <li>
+            <a href={`#langkah-${item.n}`}>
+              <span class="idx">{item.n}</span>
+              <span class="idx-title">{item.judul}</span>
+              <span class="idx-note">Lihat rincian</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <hr class="rule" />
+
+    {langkah.map((item) => (
+      <section class="page-section" id={`langkah-${item.n}`} style="scroll-margin-top:6rem">
+        <p class="eyebrow">Tahap {item.n}</p>
+        <h2>{item.judul}</h2>
+        <p>{item.isi}</p>
+      </section>
+    ))}
+
+    <section class="page-section note-box">
+      <p><strong>Ingat.</strong> Sertifikat kompetensi dan kewenangan kerja adalah dua dokumen yang berbeda. Pasal 10 PP 50/2012 menyebutkan keduanya saat mengatur sumber daya manusia di bidang K3. Tanyakan kepada pemberi kerja dokumen mana yang mereka butuhkan.</p>
+    </section>
+
+    <section class="page-section">
+      <h2>Bacaan terkait</h2>
+      <ul>
+        <li><a href="/k3/artikel/syarat-dan-alur-ak3-umum/">Syarat dan alur AK3 Umum: apa yang perlu disiapkan</a></li>
+        <li><a href="/k3/artikel/apa-itu-sertifikasi-k3/">Apa itu sertifikasi K3</a></li>
+        <li><a href="/k3/direktori/">Direktori tautan verifikasi resmi</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <CtaBand text="Butuh bantuan membaca persyaratan skema? Tanyakan kepada redaksi portal." />
+</BaseLayout>

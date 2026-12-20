@@ -1,0 +1,20 @@
+---
+import { ctaLabel, waLink, whatsappIsExternal } from "../config/site";
+interface Props {
+  text?: string;
+  note?: string;
+}
+const {
+  text = "Butuh membantu memahami skema yang paling sesuai dengan pekerjaan Anda? Tanyakan kepada redaksi portal.",
+  note = "Portal ini hanya memberikan informasi. Kami tidak menerbitkan sertifikat dan tidak menetapkan biaya pelatihan.",
+} = Astro.props;
+---
+
+<section class="cta-band" aria-label="Hubungi redaksi">
+  <div class="cta-band__inner">
+    <p>
+      {text}{" "}<a href={waLink()} rel={whatsappIsExternal ? "noopener" : undefined} target={whatsappIsExternal ? "_blank" : undefined}>{ctaLabel}</a>.
+    </p>
+    <small>{note}</small>
+  </div>
+</section>

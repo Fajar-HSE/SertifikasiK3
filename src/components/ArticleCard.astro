@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  href: string;
+  meta?: string;
+  summary: string;
+}
+const { title, href, meta, summary } = Astro.props;
+---
+
+<article class="entry-card">
+  {meta && <p class="entry-meta">{meta}</p>}
+  <h3><a href={href}>{title}</a></h3>
+  <p>{summary}</p>
+</article>

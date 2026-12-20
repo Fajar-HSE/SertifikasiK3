@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { site } from "../../config/site";
+---
+
+<BaseLayout
+  title="Disclaimer"
+  description="Batas peran, tanggung jawab, dan penggunaan informasi di portal SertifikasiK3."
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Disclaimer" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Pemberitahuan</p>
+      <h1>Portal informasi independen, bukan lembaga sertifikasi resmi.</h1>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <section class="page-section">
+      <h2>Peran portal</h2>
+      <p>{site.name} di {site.domain} adalah situs informasi independen. Kami menyusun penjelasan tentang skema, alur, dokumen, dan kanal verifikasi sertifikasi kompetensi keselamatan dan kesehatan kerja. Kami bukan Lembaga Sertifikasi Profesi, bukan badan sertifikasi sistem manajemen, dan bukan perwakilan BNSP, Kementerian Ketenagakerjaan, atau regulator sektor.</p>
+    </section>
+
+    <section class="page-section">
+      <h2>Yang tidak kami janjikan</h2>
+      <ul>
+        <li>Kami tidak menerbitkan sertifikat kompetensi, sertifikat pelatihan, lisensi, atau surat kewenangan.</li>
+        <li>Kami tidak menjamin kelulusan uji kompetensi, pengakuan dari pemberi kerja, atau penerimaan oleh regulator mana pun.</li>
+        <li>Kami tidak menentukan biaya, jadwal, kurikulum, metode uji, atau hasil penilaian penyelenggara lain.</li>
+        <li>Kami tidak memberikan nasihat hukum, konsultasi teknis K3, atau pengganti penilaian oleh pihak berwenang.</li>
+      </ul>
+    </section>
+
+    <section class="page-section">
+      <h2>Akurasi informasi</h2>
+      <p>Kami berusaha merujuk pada naskah regulasi dan kanal resmi. Namun peraturan, skema, dan kebijakan lembaga dapat berubah. Sebelum mengambil keputusan, periksa informasi terbaru di sumber resmi, antara lain <a href="/k3/direktori/">direktori verifikasi</a> yang kami sediakan.</p>
+      <p>Ringkasan dalam artikel tidak menggantikan pembacaan naskah asli. Jika Anda menemukan ketidaksesuaian, silakan <a href="/kontak/">hubungi redaksi</a> agar kami dapat memperbaruinya.</p>
+    </section>
+
+    <section class="page-section">
+      <h2>Tautan pihak ketiga</h2>
+      <p>Tautan eksternal disediakan untuk kemudahan pembaca. Kami tidak mengendalikan situs tersebut dan tidak bertanggung jawab atas konten, ketersediaan, atau praktik privasinya. Periksa alamat situs sebelum memasukkan data pribadi.</p>
+    </section>
+
+    <section class="page-section">
+      <h2>Penggunaan informasi</h2>
+      <p>Informasi di portal ini diberikan sebagaimana adanya. Anda bertanggung jawab atas keputusan yang diambil berdasarkan informasi tersebut. Kami tidak meminta dan tidak menyimpan nomor sertifikat atau dokumen identitas melalui formulir portal.</p>
+    </section>
+
+    <section class="page-section note-box">
+      <p><strong>Ringkasnya:</strong> gunakan portal ini untuk memahami peta informasi, lalu verifikasi dan ambil keputusan bersama lembaga resmi yang berwenang.</p>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import { skema } from "../../../data/skema";
+---
+
+<BaseLayout
+  title="Jenis Sertifikasi K3"
+  description="Enam skema sertifikasi kompetensi K3: AK3 Umum, Konstruksi, Migas, Lingkungan Kerja, Kebakaran, dan Ketinggian, lengkap dengan fokus serta ruang lingkupnya."
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Jenis Sertifikasi K3",
+    url: "https://sertifikasik3.my.id/k3/jenis-sertifikasi/",
+    description: "Daftar skema kompetensi K3 dan ruang lingkupnya.",
+  }}
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Ruang K3", href: "/k3/" }, { label: "Jenis sertifikasi" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Peta skema</p>
+      <h1>Enam jalur kompetensi K3.</h1>
+      <p>Skema bukan urutan kepentingan. Pilih berdasarkan peran dan lingkungan kerja. Setiap LSP dapat memiliki penamaan dan unit kompetensi yang berbeda dalam ruang lingkup lisensinya.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="two-col">
+      <div>
+        <section class="page-section">
+          <h2>Daftar skema</h2>
+          <ol class="index-list">
+            {skema.map((item) => (
+              <li><a href={`#${item.id}`}><span class="idx">{item.nomor}</span><span class="idx-title">{item.singkatan}</span><span class="idx-note">{item.sektor}</span></a></li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="page-section note-box">
+          <p><strong>Sebelum mendaftar.</strong> Minta uraian unit kompetensi, metode uji, persyaratan peserta, dan bukti lisensi LSP. Cocokkan dengan dokumen pekerjaan Anda sehari-hari.</p>
+        </section>
+      </div>
+
+      <div>
+        {skema.map((item) => (
+          <section class="page-section" id={item.id} style="scroll-margin-top:6rem">
+            <p class="eyebrow">{item.sektor}</p>
+            <h2>{item.nama}</h2>
+            <p class="lede">{item.ringkas}</p>
+
+            <h3 style="margin-top:1.8rem">Untuk siapa</h3>
+            <ul>
+              {item.untukSiapa.map((s) => <li>{s}</li>)}
+            </ul>
+
+            <h3 style="margin-top:1.6rem">Fokus kompetensi</h3>
+            <ul>
+              {item.fokus.map((s) => <li>{s}</li>)}
+            </ul>
+
+            <div class="note-box" style="margin-top:1.8rem">
+              <p><strong>Catatan:</strong> {item.catatan}</p>
+            </div>
+
+            <p style="margin-top:1.2rem"><a href={`/k3/artikel/${item.artikelSlug}/`}>{item.artikelJudul}</a></p>
+            <hr class="rule" />
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <CtaBand text="Ragu menentukan skema yang sesuai dengan pekerjaan Anda? Tanyakan kepada redaksi portal." />
+</BaseLayout>

@@ -1,0 +1,94 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import { heroFor, formatTanggal, semuaArtikel } from "../../../lib/artikel";
+
+export async function getStaticPaths() {
+  const items = await getCollection("artikel");
+  return items.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: CollectionEntry<"artikel">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const hero = heroFor(entry);
+const lain = (await semuaArtikel()).filter((a) => a.id !== entry.id).slice(0, 3);
+const updated = entry.data.updatedDate ?? entry.data.pubDate;
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  type="article"
+  ogImage={`/og/og-${entry.id}.jpg`}
+  ogImageAlt={entry.data.title}
+  publishedTime={entry.data.pubDate}
+  modifiedTime={updated}
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.pubDate.toISOString(),
+    dateModified: updated.toISOString(),
+    inLanguage: "id",
+    author: { "@type": "Organization", name: "Tim Redaksi SertifikasiK3" },
+    publisher: { "@type": "Organization", name: "SertifikasiK3", url: "https://sertifikasik3.my.id" },
+    mainEntityOfPage: Astro.url.toString(),
+  }}
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[
+        { label: "Ruang K3", href: "/k3/" },
+        { label: "Artikel", href: "/k3/artikel/" },
+        { label: entry.data.title },
+      ]} />
+      <p class="eyebrow" style="margin-top:1.5rem">{entry.data.kategori}</p>
+      <h1>{entry.data.title}</h1>
+      <p>{entry.data.description}</p>
+      <div class="article-meta">
+        <span>Diterbitkan {formatTanggal(entry.data.pubDate)}</span>
+        <span>Diperbarui {formatTanggal(updated)}</span>
+        <span>Tim Redaksi SertifikasiK3</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <figure class="figure" style="margin-bottom:2.5rem">
+      <img class="article-hero" src={hero.src} width={hero.width} height={hero.height} alt={entry.data.heroAlt} />
+      <figcaption class="media-caption">{entry.data.heroAlt} Sumber: {entry.data.heroCredit}. Rincian lisensi di halaman <a href="/kredit/">kredit gambar</a>.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <Content />
+    </article>
+
+    <hr class="rule" />
+
+    <section class="page-section note-box">
+      <p><strong>Disclaimer.</strong> Artikel ini adalah informasi umum dari portal independen. SertifikasiK3 bukan lembaga sertifikasi resmi, tidak menerbitkan sertifikat, dan tidak menggantikan ketentuan dari BNSP, Kementerian Ketenagakerjaan, regulator sektor, atau LSP penerbit.</p>
+    </section>
+
+    <section class="page-section">
+      <h2>Artikel lain</h2>
+      <div class="entry-grid">
+        {lain.map((item) => (
+          <a class="entry-card" href={`/k3/artikel/${item.id}/`}>
+            <p class="entry-meta">{item.data.kategori}</p>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { site } from "../../config/site";
+const lspAffiliation = site.lspAffiliation;
+---
+
+<BaseLayout
+  title="Tentang SertifikasiK3"
+  description="Siapa kami, batas peran portal informasi independen SertifikasiK3, serta status afiliasi dengan lembaga sertifikasi profesi."
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Tentang" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Tentang portal</p>
+      <h1>Kami menjelaskan peta, bukan menerbitkan sertifikat.</h1>
+      <p>{site.name} adalah portal informasi independen di {site.domain}. Kami membantu pembaca memahami skema, tahapan, dokumen, dan kanal verifikasi sertifikasi kompetensi K3 di Indonesia.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <section class="page-section">
+      <h2>Apa yang kami lakukan</h2>
+      <ul>
+        <li>Menyusun penjelasan tentang skema kompetensi K3 dan ruang lingkupnya.</li>
+        <li>Merangkum alur dan dokumen yang umum diminta peserta sertifikasi.</li>
+        <li>Mengumpulkan tautan ke sumber regulasi dan layanan verifikasi resmi.</li>
+        <li>Menjawab pertanyaan pembaca melalui kanal kontak yang tersedia.</li>
+      </ul>
+    </section>
+
+    <section class="page-section">
+      <h2>Apa yang tidak kami lakukan</h2>
+      <ul>
+        <li>Kami bukan Lembaga Sertifikasi Profesi dan tidak memiliki lisensi BNSP untuk menerbitkan sertifikat kompetensi.</li>
+        <li>Kami tidak menyelenggarakan pelatihan bersertifikat, tidak menentukan biaya, dan tidak menjanjikan kelulusan.</li>
+        <li>Kami tidak mewakili BNSP, Kementerian Ketenagakerjaan, atau regulator sektor mana pun.</li>
+        <li>Kami tidak menyimpan data sertifikat Anda dan tidak meminta nomor sertifikat melalui formulir portal.</li>
+      </ul>
+    </section>
+
+    <section class="page-section">
+      <h2>Status afiliasi LSP</h2>
+      {lspAffiliation ? (
+        <div>
+          <p>Portal ini memiliki afiliasi resmi dengan:</p>
+          <p><strong>{lspAffiliation.name}</strong><br />Nomor lisensi BNSP: {lspAffiliation.licenseNumber}<br />Ruang lingkup: {lspAffiliation.scope}</p>
+          <p>Afiliasi ini tidak mengubah batas peran portal. Penerbitan sertifikat tetap berada pada LSP berlisensi.</p>
+        </div>
+      ) : (
+        <div class="note-box">
+          <p><strong>Belum ada afiliasi yang diumumkan.</strong> Saat ini {site.name} tidak memiliki kerja sama resmi dengan LSP tertentu. Bila di kemudian hari ada afiliasi, nama lembaga dan nomor lisensinya akan dicantumkan pada halaman ini sebelum diumumkan di kanal lain.</p>
+        </div>
+      )}
+    </section>
+
+    <section class="page-section">
+      <h2>Sumber informasi</h2>
+      <p>Konten kami merujuk pada naskah regulasi di Jaringan Dokumentasi dan Informasi Hukum Nasional, informasi dari Kementerian Ketenagakerjaan, layanan verifikasi BNSP, serta kanal resmi pengelola standar. Daftar tautan tersedia di <a href="/k3/direktori/">direktori verifikasi</a>.</p>
+      <p>Foto yang digunakan berasal dari sumber stok berlisensi bebas. Rincian pembuat, lisensi, sumber, dan modifikasi tercantum di <a href="/kredit/">kredit gambar</a>.</p>
+    </section>
+
+    <section class="page-section note-box">
+      <p><strong>Baca juga:</strong> <a href="/disclaimer/">disclaimer</a>, <a href="/redaksi/">redaksi</a>, <a href="/kebijakan-privasi/">kebijakan privasi</a>, dan <a href="/kontak/">kontak</a>.</p>
+    </section>
+  </div>
+
+  <CtaBand />
+</BaseLayout>

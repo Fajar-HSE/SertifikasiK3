@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { semuaArtikel } from "../../lib/artikel";
+
+const artikel = (await semuaArtikel()).slice(0, 4);
+
+const ruang = [
+  { href: "/k3/jenis-sertifikasi/", title: "Jenis sertifikasi", note: "Enam skema kompetensi K3 dan cara membacanya." },
+  { href: "/k3/alur-sertifikasi/", title: "Alur sertifikasi", note: "Tahapan, dokumen, dan pertanyaan sebelum mendaftar." },
+  { href: "/k3/tanya-jawab/", title: "Tanya jawab", note: "Pertanyaan yang paling sering muncul, dikumpulkan per topik." },
+  { href: "/k3/direktori/", title: "Direktori verifikasi", note: "Tautan resmi untuk mengecek sertifikat dan regulasi." },
+  { href: "/k3/artikel/", title: "Artikel", note: "Bacaan panjang tentang dasar, skema, dan sistem manajemen." },
+];
+---
+
+<BaseLayout
+  title="Ruang K3"
+  description="Ruang informasi K3: skema sertifikasi, alur, tanya jawab, direktori verifikasi resmi, dan artikel tentang keselamatan kerja."
+  jsonLd={{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Ruang K3 SertifikasiK3",
+    url: "https://sertifikasik3.my.id/k3/",
+    description: "Informasi skema, alur, tanya jawab, dan verifikasi sertifikasi kompetensi K3.",
+  }}
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Ruang K3" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Ruang K3</p>
+      <h1>Peta sertifikasi kompetensi keselamatan kerja.</h1>
+      <p>Mulai dari pertanyaan yang paling mendasar: skema apa yang sesuai, dokumen apa yang diterbitkan, dan bagaimana cara memeriksanya. Semua informasi di sini disusun sebagai rujukan awal, bukan pengganti ketentuan resmi.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <section class="page-section">
+      <h2>Mulai dari sini</h2>
+      <ul class="index-list">
+        {ruang.map((item, i) => (
+          <li>
+            <a href={item.href}>
+              <span class="idx">{String(i + 1).padStart(2, "0")}</span>
+              <span class="idx-title">{item.title}</span>
+              <span class="idx-note">{item.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="page-section">
+      <h2>Bacaan terbaru</h2>
+      <div class="entry-grid">
+        {artikel.map((item) => (
+          <ArticleCard
+            title={item.data.title}
+            href={`/k3/artikel/${item.id}/`}
+            meta={item.data.kategori}
+            summary={item.data.description}
+          />
+        ))}
+      </div>
+    </section>
+
+    <section class="page-section note-box" style="margin-top:3rem">
+      <p><strong>Catatan redaksi.</strong> Portal ini adalah situs informasi independen. Kami bukan lembaga sertifikasi resmi, tidak menerbitkan sertifikat, dan tidak menetapkan biaya pelatihan. Periksa kembali informasi penting di kanal resmi BNSP, Kementerian Ketenagakerjaan, atau regulator sektor.</p>
+    </section>
+  </div>
+
+  <CtaBand />
+</BaseLayout>

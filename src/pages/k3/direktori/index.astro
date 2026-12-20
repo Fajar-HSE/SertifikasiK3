@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import { direktori } from "../../../data/direktori";
+
+const groups = ["Verifikasi", "Lembaga", "Regulasi", "Standar"];
+---
+
+<BaseLayout
+  title="Direktori Verifikasi Sertifikasi K3"
+  description="Tautan resmi untuk memeriksa sertifikat kompetensi, membaca regulasi K3, dan menemukan informasi lembaga terkait."
+>
+  <section class="page-hero">
+    <div class="page-hero__inner">
+      <Breadcrumbs items={[{ label: "Ruang K3", href: "/k3/" }, { label: "Direktori verifikasi" }]} />
+      <p class="eyebrow" style="margin-top:1.5rem">Tautan resmi</p>
+      <h1>Periksa di sumbernya.</h1>
+      <p>Tautan di bawah mengarah ke situs resmi BNSP, Kementerian Ketenagakerjaan, JDIH, dan pengelola standar. Kami tidak mengumpulkan data sertifikat Anda dan tidak menyimpan hasil pemeriksaan.</p>
+    </div>
+  </section>
+
+  <div class="page-body">
+    {groups.map((group) => (
+      <section class="page-section">
+        <h2>{group}</h2>
+        <div class="entry-grid">
+          {direktori.filter((item) => item.jenis === group).map((item) => (
+            <article class="entry-card">
+              <p class="entry-meta">{item.organisasi}</p>
+              <h3><a href={item.url} target="_blank" rel="noopener">{item.nama}</a></h3>
+              <p>{item.ringkas}</p>
+              <ul style="margin:0.8rem 0 0;padding-left:1.1rem">
+                {item.untuk.map((u) => <li style="margin-bottom:0.3rem">{u}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="page-section note-box">
+      <p><strong>Tentang direktori ini.</strong> Daftar ini bukan afiliasi, bukan rekomendasi berbayar, dan bukan jaminan bahwa situs eksternal selalu tersedia. Periksa alamat situs sebelum memasukkan nomor sertifikat atau data pribadi lain.</p>
+    </section>
+  </div>
+
+  <CtaBand text="Ingin tahu cara membaca hasil verifikasi sertifikat? Tanyakan kepada redaksi portal." />
+</BaseLayout>
