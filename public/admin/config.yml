@@ -1,8 +1,8 @@
 backend:
   name: github
-  repo: GANTI_USERNAME_GITHUB/GANTI_NAMA_REPO
+  repo: Fajar-HSE/SertifikasiK3
   branch: main
-  base_url: https://GANTI_DOMAIN_KAMU.com
+  base_url: https://sertifikasik3.my.id
   auth_endpoint: api/auth
 
 media_folder: "src/assets/img"
