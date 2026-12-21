@@ -48,4 +48,4 @@ Selalu minta uraian unit kompetensi dari LSP. Bandingkan dengan dokumen pekerjaa
 
 ## Yang tidak boleh diandaikan
 
-Jangan mengira salah satu skema lebih tinggi secara hierarki. Jangan pula menganggap sertifikat dari penyelenggara mana pun otomatis diakui untuk semua proyek. Pengakuan bergantung pada ruang lingkup lisensi LSP, regulator sektor, dan kebijakan pemberi kerja. Verifikasi nomor sertifikat melalui [kanal resmi BNSP](/k3/direktori/) sebelum menjadikannya dasar keputusan.
+Jangan mengira salah satu skema lebih tinggi secara hierarki. Jangan pula menganggap sertifikat dari penyelenggara mana pun otomatis diakui untuk semua proyek. Pengakuan bergantung pada ruang lingkup lisensi LSP, regulator sektor, dan kebijakan pemberi kerja. Verifikasi nomor sertifikat melalui [layanan pengecekan resmi BNSP](https://bnsp.go.id/check-certification) (daftar kanal lain ada di [direktori verifikasi](/k3/direktori/)) sebelum menjadikannya dasar keputusan.
