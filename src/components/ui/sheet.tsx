@@ -16,7 +16,7 @@ const SheetOverlay = React.forwardRef<
   <SheetPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-[90] bg-ink/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-[90] bg-ink/50 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
     )}
     {...props}
@@ -33,13 +33,13 @@ const SheetContent = React.forwardRef<
     <SheetPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-y-0 right-0 z-[100] flex h-full w-[min(24rem,88vw)] flex-col border-l border-ink bg-base-100 p-6 text-base-content shadow-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right duration-300",
+        "fixed inset-y-3 right-3 z-[100] flex h-[calc(100%-1.5rem)] w-[min(24rem,calc(100%-1.5rem))] flex-col rounded-[2rem] bg-base-100 p-6 text-base-content shadow-2xl data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right duration-300",
         className,
       )}
       {...props}
     >
       {children}
-      <SheetPrimitive.Close className="absolute right-4 top-4 inline-flex size-10 items-center justify-center border border-ink text-ink hover:bg-ink hover:text-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      <SheetPrimitive.Close className="absolute right-4 top-4 inline-flex size-10 items-center justify-center rounded-full bg-base-200 text-ink transition-colors hover:bg-ink hover:text-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         <X className="size-5" aria-hidden="true" />
         <span className="sr-only">Tutup menu</span>
       </SheetPrimitive.Close>
@@ -56,7 +56,7 @@ const SheetTitle = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Title>
 >(({ className, ...props }, ref) => (
-  <SheetPrimitive.Title ref={ref} className={cn("font-mono text-xs uppercase tracking-widest text-primary", className)} {...props} />
+  <SheetPrimitive.Title ref={ref} className={cn("text-xs font-semibold uppercase tracking-widest text-primary", className)} {...props} />
 ));
 SheetTitle.displayName = "SheetTitle";
 

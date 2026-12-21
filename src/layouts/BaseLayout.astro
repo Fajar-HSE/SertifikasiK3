@@ -15,6 +15,8 @@ interface Props {
   ogImageAlt?: string;
   publishedTime?: Date | string;
   modifiedTime?: Date | string;
+  /** Muat mesin ScrollCraft (animasi gulir). Hanya halaman yang memakai atribut data-sc-*. */
+  motion?: boolean;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   ogImageAlt = site.name,
   publishedTime,
   modifiedTime,
+  motion = false,
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
@@ -116,6 +119,36 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
       <slot />
     </main>
     <Footer />
+    {motion && (
+      <>
+        <script is:inline src="/scrollcraft/scrollcraft.js"></script>
+        <script is:inline>
+          (function () {
+            var root = document.documentElement;
+            try {
+              if (window.ScrollCraft) window.ScrollCraft.mount(document.body);
+              else root.classList.add("sc-fail");
+            } catch (e) {
+              root.classList.add("sc-fail");
+            }
+          })();
+        </script>
+      </>
+    )}
+    <script>
+      import Lenis from "lenis";
+
+      /* Gulir lembut (inersia). Mati bila pengguna meminta gerak dikurangi. Sentuhan tetap native. */
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const lenis = new Lenis({
+          autoRaf: true,
+          lerp: 0.085,
+          wheelMultiplier: 0.95,
+          anchors: { offset: -96 },
+        });
+        (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+      }
+    </script>
     <script>
       const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
       if ("IntersectionObserver" in window && targets.length) {

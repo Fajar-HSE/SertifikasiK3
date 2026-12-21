@@ -37,11 +37,17 @@ const fakta = [
   { n: artikel.length, t: "Artikel bersumber" },
 ];
 
+const rail = [
+  foto.p3kFotoBersama, foto.briefing, foto.kelasLebar, foto.bengkel,
+  foto.kelasFotoBersama, foto.latihan, foto.pubtFotoBersama, foto.manufaktur,
+];
+
 const closeLinks = navFooterPortal.filter((item) => ["tentang", "redaksi", "kontak", "kredit", "disclaimer"].some((k) => item.href.includes(k)));
 const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, target: whatsappIsExternal ? "_blank" : undefined };
 ---
 
 <BaseLayout
+  motion
   title="Portal Informasi Sertifikasi K3 Indonesia"
   description="Portal informasi independen tentang skema, tahapan, dokumen, dan verifikasi sertifikasi kompetensi K3 di Indonesia. Bukan lembaga sertifikasi resmi."
   jsonLd={[
@@ -68,78 +74,83 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
     },
   ]}
 >
-  <!-- § 00 · HERO -->
-  <section class="wrap" style="padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem)">
+  <!-- 00 · HERO -->
+  <section class="wrap" style="padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem)">
     <div class="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
-      <div class="lg:col-span-7">
-        <p class="label">SertifikasiK3 · Portal informasi sertifikasi kompetensi K3</p>
+      <div class="hero-anim lg:col-span-7">
+        <p class="label">Portal informasi sertifikasi kompetensi K3</p>
         <h1 class="hero-title mt-6">Pahami K3. Verifikasi kompetensinya.</h1>
         <p class="lede-lg mt-8">Portal informasi independen tentang skema, tahapan, dokumen, dan cara memeriksa sertifikat kompetensi keselamatan kerja.</p>
         <div class="mt-10 flex flex-wrap items-center gap-3">
-          <a class="btn btn-signal h-12 rounded-none px-6" href="/k3/jenis-sertifikasi/">Lihat enam skema</a>
-          <a class="btn btn-line h-12 rounded-none px-6" href="/k3/direktori/">Cara memverifikasi</a>
+          <a class="btn btn-signal h-12 px-7" data-sc-magnet="0.25" href="/k3/jenis-sertifikasi/">Lihat enam skema</a>
+          <a class="btn btn-line h-12 px-7" data-sc-magnet="0.25" href="/k3/direktori/">Cara memverifikasi</a>
         </div>
         <p class="mt-6 text-[0.95rem] text-ink-soft">
           Ada pertanyaan? <a class="text-signal" {...wa}>{ctaLabel}</a>.
         </p>
       </div>
-      <div class="lg:col-span-5">
+      <div class="hero-side lg:col-span-5">
         <HelmetScene />
       </div>
     </div>
   </section>
 
-  <!-- Pita foto penuh -->
-  <figure class="m-0">
-    <div class="photo-band photo-frame">
-      <Image
-        class="photo"
-        style="object-position: 50% 82%"
-        src={foto.pabrik.src}
-        alt={foto.pabrik.alt}
-        widths={[800, 1280, 1920]}
-        sizes="100vw"
-        format="webp"
-        quality={78}
-        loading="eager"
-        fetchpriority="high"
-      />
-    </div>
-    <figcaption class="wrap"><p class="fig-cap">Gbr. 01 — {foto.pabrik.cap} Dokumentasi pelatihan.</p></figcaption>
-  </figure>
+  <!-- Pita foto -->
+  <section class="wrap" data-sc-act="flow" style="padding-block: 0.5rem 0">
+    <figure class="m-0">
+      <div class="photo-band photo-frame" data-sc-reveal="up" data-sc-reveal-at="0.02 0.3">
+        <Image
+          class="photo"
+          data-sc-parallax="0.55"
+          style="object-position: 50% 82%"
+          src={foto.pabrik.src}
+          alt={foto.pabrik.alt}
+          widths={[800, 1280, 1920]}
+          sizes="100vw"
+          format="webp"
+          quality={78}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <figcaption><p class="fig-cap">Gbr. 01 — {foto.pabrik.cap} Dokumentasi pelatihan.</p></figcaption>
+    </figure>
+  </section>
 
   <!-- Fakta -->
-  <section class="wrap" style="padding-block: clamp(2.5rem, 6vw, 4.5rem) 0">
-    <div class="stat-row" data-reveal>
+  <section class="wrap" style="padding-block: clamp(2rem, 5vw, 3.5rem) 0">
+    <div class="stat-row" data-sc-in data-sc-stagger="90">
       {fakta.map((f) => (
         <div class="stat-cell">
-          <div class="stat-cell__n">{f.n}</div>
+          <div class="stat-cell__n" data-sc-count={`0 ${f.n}`}>{f.n}</div>
           <div class="stat-cell__t">{f.t}</div>
         </div>
       ))}
     </div>
   </section>
 
-  <!-- § 01 · PENGAKUAN -->
-  <section class="wrap" id="pengakuan" style="padding-block: clamp(4rem, 10vw, 8rem)">
+  <!-- 01 · PENGAKUAN -->
+  <section class="wrap" id="pengakuan" data-sc-act="flow" style="padding-block: clamp(4.5rem, 10vw, 8rem)">
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-6" data-reveal>
-        <p class="label">§ 01 · Pengakuan</p>
-        <h2 class="display-2 mt-5">Yang diakui bukan sekadar mengikuti pelatihan.</h2>
-        <p class="mt-8 max-w-[52ch] text-[1.1rem] leading-relaxed text-ink-soft">Sertifikat kompetensi K3 adalah pengakuan bahwa seseorang telah dinilai terhadap unit kompetensi tertentu. Ada pula dokumen kewenangan dari instansi untuk peran tertentu. Keduanya sering disebut sertifikat K3, tetapi penerbit dan dasarnya bisa berbeda.</p>
-        <p class="mt-5 max-w-[52ch] text-[1.1rem] leading-relaxed text-ink-soft">Sebelum mendaftar, kenali nama dokumennya, siapa yang menerbitkan, dan bagaimana cara memeriksanya. Tiga pertanyaan itu lebih berguna daripada janji lulus pasti.</p>
-        <p class="mt-8"><a class="font-semibold text-signal" href="/k3/artikel/apa-itu-sertifikasi-k3/">Baca dasar sertifikasi K3 →</a></p>
+      <div class="lg:col-span-6">
+        <p class="label">01 · Pengakuan</p>
+        <h2 class="display-2 mt-5" data-sc-cue="0.03 0.78 0.2 0.12" data-sc-kinetic="lines">Yang diakui bukan sekadar mengikuti pelatihan.</h2>
+        <div data-sc-in data-sc-stagger="110">
+          <p class="mt-8 max-w-[52ch] text-[1.1rem] leading-relaxed text-ink-soft">Sertifikat kompetensi K3 adalah pengakuan bahwa seseorang telah dinilai terhadap unit kompetensi tertentu. Ada pula dokumen kewenangan dari instansi untuk peran tertentu. Keduanya sering disebut sertifikat K3, tetapi penerbit dan dasarnya bisa berbeda.</p>
+          <p class="mt-5 max-w-[52ch] text-[1.1rem] leading-relaxed text-ink-soft">Sebelum mendaftar, kenali nama dokumennya, siapa yang menerbitkan, dan bagaimana cara memeriksanya. Tiga pertanyaan itu lebih berguna daripada janji lulus pasti.</p>
+          <p class="mt-8"><a class="font-semibold text-signal" href="/k3/artikel/apa-itu-sertifikasi-k3/">Baca dasar sertifikasi K3 →</a></p>
+        </div>
       </div>
       <div class="grid content-start gap-6 lg:col-span-6">
-        <figure class="m-0" data-reveal>
-          <div class="photo-frame" style="aspect-ratio: 4 / 3">
-            <Image class="photo" src={foto.kelasPapanTulis.src} alt={foto.kelasPapanTulis.alt} widths={[600, 900, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" format="webp" quality={76} loading="lazy" />
+        <figure class="m-0">
+          <div class="photo-frame" style="aspect-ratio: 4 / 3" data-sc-reveal="up" data-sc-reveal-at="0.12 0.4">
+            <Image class="photo" data-sc-parallax="0.5" src={foto.kelasPapanTulis.src} alt={foto.kelasPapanTulis.alt} widths={[600, 900, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" format="webp" quality={76} loading="lazy" />
           </div>
           <figcaption class="fig-cap">Gbr. 02 — {foto.kelasPapanTulis.cap}</figcaption>
         </figure>
-        <figure class="m-0 lg:ml-[18%]" data-reveal style="--d:120ms">
-          <div class="photo-frame" style="aspect-ratio: 16 / 10">
-            <Image class="photo" src={foto.crane.src} alt={foto.crane.alt} widths={[500, 800, 1040]} sizes="(min-width: 1024px) 33vw, 100vw" format="webp" quality={76} loading="lazy" />
+        <figure class="m-0 lg:ml-[18%]">
+          <div class="photo-frame" style="aspect-ratio: 16 / 10" data-sc-reveal="up" data-sc-reveal-at="0.22 0.5">
+            <Image class="photo" data-sc-parallax="-0.5" src={foto.crane.src} alt={foto.crane.alt} widths={[500, 800, 1040]} sizes="(min-width: 1024px) 33vw, 100vw" format="webp" quality={76} loading="lazy" />
           </div>
           <figcaption class="fig-cap">Gbr. 03 — {foto.crane.cap}</figcaption>
         </figure>
@@ -147,16 +158,16 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
     </div>
   </section>
 
-  <!-- § 02 · ALUR -->
-  <section class="on-ink" id="alur">
+  <!-- 02 · ALUR -->
+  <section class="block on-ink" id="alur" data-sc-act="flow">
     <div class="wrap" style="padding-block: clamp(4rem, 9vw, 7rem)">
-      <div class="grid gap-8 lg:grid-cols-12" data-reveal>
+      <div class="grid gap-8 lg:grid-cols-12">
         <div class="lg:col-span-7">
-          <p class="label">§ 02 · Alur</p>
-          <h2 class="display-2 mt-5">Empat tahap menuju pengakuan kompetensi.</h2>
+          <p class="label">02 · Alur</p>
+          <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Empat tahap menuju pengakuan kompetensi.</h2>
         </div>
       </div>
-      <ol class="step-grid mt-14 list-none p-0" data-reveal style="--d:100ms">
+      <ol class="step-grid mt-14 list-none p-0" data-sc-in data-sc-stagger="110">
         {langkah.map((l) => (
           <li class="step-cell">
             <span class="step-cell__n">{l.n}</span>
@@ -169,25 +180,25 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
     </div>
   </section>
 
-  <!-- § 03 · BERKAS -->
-  <section class="on-paper-2" id="berkas">
+  <!-- 03 · BERKAS -->
+  <section class="block on-paper-2" id="berkas" data-sc-act="flow">
     <div class="wrap" style="padding-block: clamp(4rem, 9vw, 7rem)">
       <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-        <div class="lg:col-span-5" data-reveal>
-          <p class="label">§ 03 · Berkas</p>
-          <h2 class="display-2 mt-5">Lima kolom menentukan apakah berkas Anda benar.</h2>
-          <p class="mt-8 max-w-[44ch] text-[1.1rem] leading-relaxed text-ink-soft">Dokumen dinyatakan lengkap bila semua kolom cocok. Periksa satu per satu sebelum Anda menyimpan atau menyerahkan sertifikat.</p>
+        <div class="lg:col-span-5">
+          <p class="label">03 · Berkas</p>
+          <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Lima kolom menentukan apakah berkas Anda benar.</h2>
+          <p class="mt-8 max-w-[44ch] text-[1.1rem] leading-relaxed text-ink-soft" data-sc-in>Dokumen dinyatakan lengkap bila semua kolom cocok. Periksa satu per satu sebelum Anda menyimpan atau menyerahkan sertifikat.</p>
         </div>
-        <div class="lg:col-span-7" data-reveal style="--d:120ms">
+        <div class="lg:col-span-7" data-sc-in>
           <div class="berkas">
             <div class="berkas__head">
               <div>
                 <p class="label">Berkas kompetensi · ilustrasi</p>
                 <h3>Pemeriksaan lima kolom</h3>
               </div>
-              <p class="label" style="color:var(--color-ink-mute)">Lembar kerja redaksi</p>
+              <p class="label" style="color:var(--color-ink-mute); background:rgb(23 21 18 / 0.06)">Lembar kerja redaksi</p>
             </div>
-            <ul class="m-0 list-none p-0">
+            <ul class="m-0 list-none p-0" data-sc-in data-sc-stagger="120">
               {checks.map((c) => (
                 <li class="berkas-row">
                   <span class="berkas-row__box" aria-hidden="true">✓</span>
@@ -206,18 +217,18 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
     </div>
   </section>
 
-  <!-- § 04 · SKEMA -->
-  <section class="wrap" id="skema" style="padding-block: clamp(4rem, 10vw, 8rem)">
-    <div class="grid gap-8 lg:grid-cols-12" data-reveal>
+  <!-- 04 · SKEMA -->
+  <section class="wrap" id="skema" data-sc-act="flow" style="padding-block: clamp(4.5rem, 10vw, 8rem)">
+    <div class="grid gap-8 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        <p class="label">§ 04 · Peta skema</p>
-        <h2 class="display-2 mt-5">Enam skema, bukan urutan kepentingan.</h2>
+        <p class="label">04 · Peta skema</p>
+        <h2 class="display-2 mt-5" data-sc-cue="0.03 0.7 0.2 0.12" data-sc-kinetic="lines">Enam skema, bukan urutan kepentingan.</h2>
       </div>
-      <p class="self-end text-[1.05rem] leading-relaxed text-ink-soft lg:col-span-5">Pilih berdasarkan peran dan lingkungan kerja Anda. Rincian, persyaratan, dan tautan artikel ada di halaman skema.</p>
+      <p class="self-end text-[1.05rem] leading-relaxed text-ink-soft lg:col-span-5" data-sc-in>Pilih berdasarkan peran dan lingkungan kerja Anda. Rincian, persyaratan, dan tautan artikel ada di halaman skema.</p>
     </div>
-    <div class="skema-grid mt-12" data-reveal style="--d:80ms">
+    <div class="skema-grid mt-12" data-sc-in data-sc-stagger="90">
       {skema.map((item) => (
-        <a class="skema-cell" href={`/k3/jenis-sertifikasi/#${item.id}`}>
+        <a class="skema-cell" data-sc-spotlight href={`/k3/jenis-sertifikasi/#${item.id}`}>
           <div>
             <div class="skema-cell__no"><span>{item.nomor}</span><span>{item.sektor}</span></div>
             <h3>{item.nama}</h3>
@@ -230,69 +241,61 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
     <p class="mt-6 max-w-[70ch] text-[0.95rem] leading-relaxed text-ink-mute">Setiap LSP menetapkan unit kompetensi, metode uji, dan persyaratan peserta sesuai ruang lingkup lisensinya. Periksa kembali sebelum mendaftar. <a class="text-signal" href="/k3/jenis-sertifikasi/">Buka daftar lengkap</a>.</p>
   </section>
 
-  <!-- § 05 · DOKUMENTASI -->
-  <section class="on-ink" id="dokumentasi">
-    <div class="wrap" style="padding-block: clamp(4rem, 9vw, 7rem)">
-      <div class="grid gap-8 lg:grid-cols-12" data-reveal>
-        <div class="lg:col-span-7">
-          <p class="label">§ 05 · Dokumentasi</p>
+  <!-- 05 · DOKUMENTASI: rel foto horizontal yang tersangkut saat digulir -->
+  <section class="block on-ink rail-act" id="dokumentasi" data-sc-act="pan" data-sc-span="3.4" aria-label="Dokumentasi kegiatan pelatihan">
+    <div class="rail-stage" data-sc-stage>
+      <div class="rail" data-sc-pan="0.05">
+        <div class="rail__lead">
+          <p class="label">05 · Dokumentasi</p>
           <h2 class="display-2 mt-5">Dari ruang kelas sampai bengkel praktik.</h2>
+          <p>Cuplikan kegiatan pelatihan dan sesi materi. Foto hanya menggambarkan suasana, bukan bukti kelulusan atau jaminan hasil. Gulir untuk melihat semuanya.</p>
         </div>
-        <p class="self-end text-[1.05rem] leading-relaxed text-ink-text lg:col-span-5">Cuplikan kegiatan pelatihan dan sesi materi. Foto hanya menggambarkan suasana, bukan bukti kelulusan atau jaminan hasil.</p>
-      </div>
-      <div class="mosaic mt-12" data-reveal style="--d:80ms">
-        <figure class="m-a">
-          <div class="photo-frame"><Image class="photo" src={foto.p3kFotoBersama.src} alt={foto.p3kFotoBersama.alt} widths={[600, 900, 1200]} sizes="(min-width: 1024px) 58vw, 100vw" format="webp" quality={74} loading="lazy" /></div>
-          <figcaption class="fig-cap">Gbr. 04 — {foto.p3kFotoBersama.cap}</figcaption>
-        </figure>
-        <figure class="m-b">
-          <div class="photo-frame"><Image class="photo" src={foto.briefing.src} alt={foto.briefing.alt} widths={[500, 800, 1040]} sizes="(min-width: 1024px) 40vw, 100vw" format="webp" quality={74} loading="lazy" /></div>
-          <figcaption class="fig-cap">Gbr. 05 — {foto.briefing.cap}</figcaption>
-        </figure>
-        <figure class="m-c">
-          <div class="photo-frame"><Image class="photo" src={foto.kelasLebar.src} alt={foto.kelasLebar.alt} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 28vw, 100vw" format="webp" quality={74} loading="lazy" /></div>
-          <figcaption class="fig-cap">Gbr. 06 — {foto.kelasLebar.cap}</figcaption>
-        </figure>
-        <figure class="m-d">
-          <div class="photo-frame"><Image class="photo" src={foto.bengkel.src} alt={foto.bengkel.alt} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 28vw, 100vw" format="webp" quality={74} loading="lazy" /></div>
-          <figcaption class="fig-cap">Gbr. 07 — {foto.bengkel.cap}</figcaption>
-        </figure>
-        <figure class="m-e">
-          <div class="photo-frame"><Image class="photo" src={foto.kelasFotoBersama.src} alt={foto.kelasFotoBersama.alt} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 28vw, 100vw" format="webp" quality={74} loading="lazy" /></div>
-          <figcaption class="fig-cap">Gbr. 08 — {foto.kelasFotoBersama.cap}</figcaption>
-        </figure>
+        {rail.map((f, i) => (
+          <figure class="rail__card">
+            <div class="photo-frame">
+              <Image class="photo" src={f.src} alt={f.alt} widths={[600, 900, 1200]} sizes="(min-width: 768px) 42rem, 80vw" format="webp" quality={74} loading="lazy" />
+              <figcaption>Gbr. {String(i + 4).padStart(2, "0")} — {f.cap}</figcaption>
+            </div>
+          </figure>
+        ))}
+        <div class="rail__end">
+          <p>Semua foto adalah dokumentasi kegiatan pelatihan. Portal ini tetap hanya memberi informasi.</p>
+          <a class="btn btn-signal h-12 px-7" href="/k3/jenis-sertifikasi/">Lihat enam skema</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- § 06 · TANYA JAWAB -->
-  <section class="wrap" id="tanya-jawab" style="padding-block: clamp(4rem, 10vw, 8rem)">
+  <!-- 06 · TANYA JAWAB -->
+  <section class="wrap" id="tanya-jawab" data-sc-act="flow" style="padding-block: clamp(4.5rem, 10vw, 8rem)">
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
-      <div class="lg:col-span-5" data-reveal>
-        <p class="label">§ 06 · Tanya jawab</p>
-        <h2 class="display-2 mt-5">Pertanyaan yang paling sering muncul.</h2>
-        <p class="mt-8 max-w-[40ch] text-[1.05rem] leading-relaxed text-ink-soft">Lima dari {semuaFaq.length} pertanyaan. Jawaban lengkap beserta tautan sumbernya ada di halaman tanya jawab.</p>
-        <p class="mt-6"><a class="font-semibold text-signal" href="/k3/tanya-jawab/">Semua pertanyaan →</a></p>
+      <div class="lg:col-span-5">
+        <p class="label">06 · Tanya jawab</p>
+        <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Pertanyaan yang paling sering muncul.</h2>
+        <div data-sc-in>
+          <p class="mt-8 max-w-[40ch] text-[1.05rem] leading-relaxed text-ink-soft">Lima dari {semuaFaq.length} pertanyaan. Jawaban lengkap beserta tautan sumbernya ada di halaman tanya jawab.</p>
+          <p class="mt-6"><a class="font-semibold text-signal" href="/k3/tanya-jawab/">Semua pertanyaan →</a></p>
+        </div>
       </div>
-      <div class="lg:col-span-7" data-reveal style="--d:100ms">
+      <div class="lg:col-span-7" data-sc-in>
         <FaqAccordion client:visible items={faqTeaser} />
       </div>
     </div>
   </section>
 
   <!-- KOLOFON -->
-  <section class="on-ink" id="kolofon">
+  <section class="block on-ink" id="kolofon" data-sc-act="flow">
     <div class="wrap" style="padding-block: clamp(4rem, 9vw, 7rem)">
-      <div class="hairline-t pt-10" data-reveal>
-        <h2 class="display-2" style="max-width:20ch">SertifikasiK3 adalah portal informasi, bukan lembaga sertifikasi.</h2>
+      <h2 class="display-2" style="max-width:20ch" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">SertifikasiK3 adalah portal informasi, bukan lembaga sertifikasi.</h2>
+      <div data-sc-in data-sc-stagger="120">
         <p class="mt-8 max-w-[58ch] text-[1.1rem] leading-relaxed text-ink-text">
           Kami membantu Anda membaca peta sertifikasi K3 dan menemukan kanal verifikasi resmi. Pertanyaan tentang skema dapat disampaikan lewat <a class="font-semibold text-signal-bright" {...wa}>{ctaLabel}</a>.
         </p>
         <div class="mt-10 flex flex-wrap gap-3">
-          <a class="btn btn-signal h-12 rounded-none px-6" {...wa}>{ctaLabel}</a>
-          <a class="btn btn-line h-12 rounded-none px-6" href="/k3/">Buka Ruang K3</a>
+          <a class="btn btn-signal h-12 px-7" data-sc-magnet="0.25" {...wa}>{ctaLabel}</a>
+          <a class="btn btn-line h-12 px-7" data-sc-magnet="0.25" href="/k3/">Buka Ruang K3</a>
         </div>
-        <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-wider" aria-label="Tautan penutup">
+        <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium" aria-label="Tautan penutup">
           {closeLinks.map((item) => <a class="text-ink-text hover:text-paper" href={item.href}>{item.label}</a>)}
           <a class="text-ink-text hover:text-paper" href="/k3/direktori/">Direktori verifikasi</a>
         </nav>

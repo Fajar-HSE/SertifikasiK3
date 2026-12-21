@@ -25,14 +25,14 @@ export default function MobileMenu({ items, extra, current, ctaHref, ctaLabel, c
       <SheetTrigger asChild>
         <button
           type="button"
-          className="menu-trigger inline-flex h-11 items-center gap-2 border border-ink px-3 font-mono text-xs uppercase tracking-widest text-ink hover:bg-ink hover:text-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="menu-trigger inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-base-100 transition-colors hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           aria-label="Buka menu navigasi"
         >
           <Menu className="size-4" aria-hidden="true" />
           Menu
         </button>
       </SheetTrigger>
-      <SheetContent>
+      <SheetContent data-lenis-prevent>
         <SheetHeader>
           <SheetTitle>Navigasi</SheetTitle>
           <SheetDescription>Tautan utama situs SertifikasiK3.</SheetDescription>
@@ -43,9 +43,9 @@ export default function MobileMenu({ items, extra, current, ctaHref, ctaLabel, c
               key={item.href}
               href={item.href}
               aria-current={current.startsWith(item.href) ? "page" : undefined}
-              className="grid grid-cols-[2.2rem_1fr] items-baseline border-t border-base-300 py-4 font-display text-2xl tracking-tight text-ink no-underline hover:text-primary aria-[current=page]:text-primary"
+              className="grid grid-cols-[2.2rem_1fr] items-baseline border-t border-base-300 py-4 font-display text-3xl font-medium tracking-tight text-ink no-underline hover:text-primary aria-[current=page]:text-primary"
             >
-              <span className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-xs font-semibold text-primary">{String(i + 1).padStart(2, "0")}</span>
               {item.label}
             </a>
           ))}
@@ -61,7 +61,7 @@ export default function MobileMenu({ items, extra, current, ctaHref, ctaLabel, c
           href={ctaHref}
           rel={ctaExternal ? "noopener" : undefined}
           target={ctaExternal ? "_blank" : undefined}
-          className="btn btn-signal mt-4 h-12 w-full rounded-none"
+          className="btn btn-signal mt-4 h-12 w-full"
         >
           {ctaLabel}
         </a>
