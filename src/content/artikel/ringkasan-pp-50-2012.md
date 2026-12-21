@@ -4,7 +4,7 @@ description: "Poin penting Peraturan Pemerintah Nomor 50 Tahun 2012: siapa wajib
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Regulasi"
-hero: "foreman.jpg"
+hero: "../../assets/img/foreman.jpg"
 heroAlt: "Seorang pengawas lapangan di lokasi kerja mengenakan alat pelindung diri."
 heroCredit: "EU-Ukraine Cooperation, CC BY-SA 2.0, Flickr"
 ---

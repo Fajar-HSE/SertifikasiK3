@@ -4,7 +4,7 @@ description: "Perbedaan SMK3 berdasarkan PP 50/2012 dan ISO 45001, cakupan organ
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Sistem manajemen"
-hero: "engineer-helmet.jpg"
+hero: "../../assets/img/engineer-helmet.jpg"
 heroAlt: "Seorang insinyur mengenakan helm keselamatan di area kerja industri."
 heroCredit: "Wikimedia Commons, lihat rincian di halaman kredit"
 ---

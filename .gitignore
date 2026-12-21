@@ -10,3 +10,6 @@ Thumbs.db
 *.log
 .tmp-*
 scrollcraft/lab/
+
+# disalin otomatis oleh scripts/copy-decap.mjs
+public/admin/decap/

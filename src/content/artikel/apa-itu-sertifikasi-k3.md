@@ -4,7 +4,7 @@ description: "Pengertian sertifikasi keselamatan dan kesehatan kerja, perbedaan 
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Dasar K3"
-hero: "training-class.jpg"
+hero: "../../assets/img/training-class.jpg"
 heroAlt: "Peserta pelatihan keselamatan kerja duduk di kelas dengan bahan paparan di dinding."
 heroCredit: "US Department of Labor, public domain, Wikimedia Commons"
 ---

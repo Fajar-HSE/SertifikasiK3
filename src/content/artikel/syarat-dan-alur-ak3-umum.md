@@ -4,7 +4,7 @@ description: "Gambaran jalur Ahli K3 Umum, dokumen yang umum diminta, tahapan pe
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Alur sertifikasi"
-hero: "training-class.jpg"
+hero: "../../assets/img/training-class.jpg"
 heroAlt: "Peserta pelatihan keselamatan duduk mengikuti paparan di ruang kelas."
 heroCredit: "US Department of Labor, public domain, Wikimedia Commons"
 ---

@@ -1,12 +1,14 @@
+# base_url diisi otomatis dari domain yang sedang dibuka oleh admin/init.js
 backend:
   name: github
   repo: Fajar-HSE/SertifikasiK3
   branch: main
-  base_url: https://sertifikasik3.my.id
   auth_endpoint: api/auth
 
+# Gambar diunggah ke src/assets/img dan ditulis ke artikel sebagai path relatif,
+# supaya dibaca Astro lewat image() di src/content.config.ts.
 media_folder: "src/assets/img"
-public_folder: ""
+public_folder: "../../assets/img"
 
 collections:
   - name: "artikel"
@@ -20,7 +22,7 @@ collections:
       - {label: "Tanggal Terbit", name: "pubDate", widget: "datetime", format: "YYYY-MM-DD", time_format: false}
       - {label: "Tanggal Diperbarui", name: "updatedDate", widget: "datetime", format: "YYYY-MM-DD", time_format: false, required: false}
       - {label: "Kategori", name: "kategori", widget: "string", default: "Dasar K3"}
-      - {label: "Gambar Utama", name: "hero", widget: "image"}
+      - {label: "Gambar Utama", name: "hero", widget: "image", choose_url: false}
       - {label: "Deskripsi Gambar (Alt)", name: "heroAlt", widget: "string"}
-      - {label: "Kredit Gambar", name: "heroCredit", widget: "string", required: false}
+      - {label: "Kredit Gambar (wajib, ditampilkan di artikel)", name: "heroCredit", widget: "string"}
       - {label: "Isi Artikel", name: "body", widget: "markdown"}

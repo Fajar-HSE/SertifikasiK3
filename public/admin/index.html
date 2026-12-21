@@ -1,12 +1,16 @@
-
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>SertifikasiK3 CMS</title>
+  <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url">
+  <script>window.CMS_MANUAL_INIT = true;</script>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <!-- Bundel Decap disalin dari npm (versi dikunci di package.json) oleh scripts/copy-decap.mjs -->
+  <script src="/admin/decap/decap-cms.js"></script>
+  <script src="/admin/init.js"></script>
 </body>
 </html>

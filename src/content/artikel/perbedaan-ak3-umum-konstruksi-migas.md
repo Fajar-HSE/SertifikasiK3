@@ -4,7 +4,7 @@ description: "Membedakan tiga jalur Ahli K3 berdasarkan lingkungan kerja, fokus 
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Perbandingan"
-hero: "scaffold-silhouette.jpg"
+hero: "../../assets/img/scaffold-silhouette.jpg"
 heroAlt: "Dua pekerja berada di antara rangka perancah di lokasi konstruksi saat matahari terbit."
 heroCredit: "Mike Steele, CC BY 2.0, Flickr"
 ---
