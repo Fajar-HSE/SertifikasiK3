@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import CtaBand from "../../../components/CtaBand.astro";
 import { skema } from "../../../data/skema";
+import { waLinkTopik } from "../../../config/site";
 ---
 
 <BaseLayout
@@ -70,6 +71,7 @@ import { skema } from "../../../data/skema";
             </div>
 
             <p style="margin-top:1.2rem"><a href={`/k3/artikel/${item.artikelSlug}/`}>{item.artikelJudul}</a></p>
+            <p style="margin-top:0.6rem"><a href={waLinkTopik(item.nama, "jenis-sertifikasi")} rel="noopener" target="_blank">Tanya lewat WhatsApp tentang {item.nama}</a></p>
             <hr class="rule" />
           </section>
         ))}

@@ -177,7 +177,7 @@ export const faqGroups: FaqGroup[] = [
         id: "portal-resmi",
         pertanyaan: "Apakah SertifikasiK3 lembaga sertifikasi resmi?",
         jawaban: [
-          "Bukan. SertifikasiK3 adalah portal informasi independen. Kami tidak menerbitkan sertifikat, tidak menjadi LSP, tidak mewakili BNSP atau instansi pemerintah, dan tidak menetapkan biaya pelatihan.",
+          "Bukan. SertifikasiK3 adalah portal informasi yang dikelola Training Jogja. Kami tidak menerbitkan sertifikat, tidak menjadi LSP, dan tidak mewakili BNSP atau instansi pemerintah.",
           "Tugas kami adalah membantu Anda memahami pilihan, membaca dokumen, dan menemukan kanal verifikasi resmi. Keputusan mendaftar tetap Anda ambil bersama penyelenggara yang Anda pilih.",
         ],
         tautan: [

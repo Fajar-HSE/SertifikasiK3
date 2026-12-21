@@ -1,13 +1,17 @@
 ---
-import { ctaLabel, waLink, whatsappIsExternal } from "../config/site";
+import { ctaLabel, waLinkTopik, whatsappIsExternal } from "../config/site";
 interface Props {
   text?: string;
   note?: string;
+  topik?: string;
 }
 const {
   text = "Butuh membantu memahami skema yang paling sesuai dengan pekerjaan Anda? Tanyakan kepada redaksi portal.",
-  note = "Portal ini hanya memberikan informasi. Kami tidak menerbitkan sertifikat dan tidak menetapkan biaya pelatihan.",
+  note = "Portal ini memberikan informasi dan dikelola Training Jogja. Kami tidak menerbitkan sertifikat; sertifikat kompetensi diterbitkan LSP berlisensi BNSP.",
+  topik = "sertifikasi K3",
 } = Astro.props;
+const asal = Astro.url.pathname.replace(/^\/|\/$/g, "") || "beranda";
+const href = waLinkTopik(topik, asal);
 ---
 
 <section class="cta-band on-ink" aria-label="Hubungi redaksi">
@@ -16,7 +20,7 @@ const {
     <p>{text}</p>
     <a
       class="btn btn-signal"
-      href={waLink()}
+      href={href}
       rel={whatsappIsExternal ? "noopener" : undefined}
       target={whatsappIsExternal ? "_blank" : undefined}
     >{ctaLabel}</a>

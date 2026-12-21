@@ -36,6 +36,11 @@ export function organizationNode() {
     name: site.name,
     url: site.url,
     description: site.description,
+    parentOrganization: {
+      "@type": "Organization",
+      name: site.operator.name,
+      url: site.operator.url,
+    },
     email: site.email,
     foundingDate: site.foundedYear,
     logo: imageObject({

@@ -7,7 +7,7 @@ import { site, ctaLabel, waLink, whatsappIsExternal, navFooterPortal } from "../
 import { skema } from "../data/skema";
 import { semuaFaq } from "../data/faq";
 import { foto } from "../data/foto";
-import { semuaArtikel } from "../lib/artikel";
+import { semuaArtikel, formatTanggal } from "../lib/artikel";
 import { ids, imageObject } from "../lib/schema";
 
 const checks = [
@@ -31,6 +31,7 @@ const faqTeaser = ["apa-itu-sertifikasi-k3", "penerbit-sertifikat", "masa-berlak
   .map(({ id, pertanyaan, jawaban }) => ({ id, pertanyaan, jawaban }));
 
 const artikel = await semuaArtikel();
+const artikelTerbaru = artikel.slice(0, 3);
 const fakta = [
   { n: skema.length, t: "Skema dibahas" },
   { n: checks.length, t: "Kolom pemeriksaan berkas" },
@@ -78,7 +79,7 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
 <BaseLayout
   motion
   title="Portal Informasi Sertifikasi K3 Indonesia"
-  description="Portal independen: 6 skema sertifikasi kompetensi K3, alur dan dokumen yang dibutuhkan, serta cara memverifikasi sertifikat di BNSP. Bukan lembaga sertifikasi."
+  description="Portal informasi: 6 skema sertifikasi kompetensi K3, alur dan dokumen yang dibutuhkan, serta cara memverifikasi sertifikat di BNSP. Dikelola Training Jogja."
   jsonLd={galleryLd}
 >
   <!-- 00 · HERO -->
@@ -86,8 +87,8 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
     <div class="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
       <div class="hero-anim lg:col-span-7">
         <p class="label">Portal informasi sertifikasi kompetensi K3</p>
-        <h1 class="hero-title mt-6">Pahami K3. Verifikasi kompetensinya.</h1>
-        <p class="lede-lg mt-8">Portal informasi independen tentang skema, tahapan, dokumen, dan cara memeriksa sertifikat kompetensi keselamatan kerja.</p>
+        <h1 class="hero-title mt-6">Sertifikasi K3: pahami skemanya, verifikasi sertifikatnya.</h1>
+        <p class="lede-lg mt-8">Portal informasi tentang skema, tahapan, dokumen, dan cara memeriksa sertifikat kompetensi keselamatan kerja. Dikelola Training Jogja.</p>
         <div class="mt-10 flex flex-wrap items-center gap-3">
           <a class="btn btn-signal h-12 px-7" data-sc-magnet="0.25" href="/k3/jenis-sertifikasi/">Lihat enam skema</a>
           <a class="btn btn-line h-12 px-7" data-sc-magnet="0.25" href="/k3/direktori/">Cara memverifikasi</a>
@@ -171,7 +172,7 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
       <div class="grid gap-8 lg:grid-cols-12">
         <div class="lg:col-span-7">
           <p class="label">02 · Alur</p>
-          <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Empat tahap menuju pengakuan kompetensi.</h2>
+          <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Empat tahap sertifikasi kompetensi K3.</h2>
         </div>
       </div>
       <ol class="step-grid mt-14 list-none p-0" data-sc-in data-sc-stagger="110">
@@ -193,7 +194,7 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
       <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
         <div class="lg:col-span-5">
           <p class="label">03 · Berkas</p>
-          <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Lima kolom menentukan apakah berkas Anda benar.</h2>
+          <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Cara memeriksa sertifikat K3: lima kolom yang harus cocok.</h2>
           <p class="mt-8 max-w-[44ch] text-[1.1rem] leading-relaxed text-ink-soft" data-sc-in>Dokumen dinyatakan lengkap bila semua kolom cocok. Periksa satu per satu sebelum Anda menyimpan atau menyerahkan sertifikat.</p>
         </div>
         <div class="lg:col-span-7" data-sc-in>
@@ -229,7 +230,7 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
     <div class="grid gap-8 lg:grid-cols-12">
       <div class="lg:col-span-7">
         <p class="label">04 · Peta skema</p>
-        <h2 class="display-2 mt-5" data-sc-cue="0.03 0.7 0.2 0.12" data-sc-kinetic="lines">Enam skema, bukan urutan kepentingan.</h2>
+        <h2 class="display-2 mt-5" data-sc-cue="0.03 0.7 0.2 0.12" data-sc-kinetic="lines">Enam skema sertifikasi K3 dan untuk siapa.</h2>
       </div>
       <p class="self-end text-[1.05rem] leading-relaxed text-ink-soft lg:col-span-5" data-sc-in>Pilih berdasarkan peran dan lingkungan kerja Anda. Rincian, persyaratan, dan tautan artikel ada di halaman skema.</p>
     </div>
@@ -273,12 +274,31 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
     </div>
   </section>
 
+  <!-- ARTIKEL TERBARU (otomatis dari koleksi artikel) -->
+  <section class="wrap" id="artikel-terbaru" aria-labelledby="judul-artikel-terbaru" style="padding-block: clamp(3rem, 7vw, 5rem)">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-10">
+      <div class="lg:col-span-4">
+        <p class="label">Bacaan</p>
+        <h2 id="judul-artikel-terbaru" class="display-2 mt-5">Artikel terbaru.</h2>
+        <p class="mt-6"><a class="font-semibold text-brand" href="/k3/artikel/">Semua artikel →</a></p>
+      </div>
+      <ul class="lg:col-span-8 divide-y divide-ink/15 border-y border-ink/15">
+        {artikelTerbaru.map((a) => (
+          <li class="py-5">
+            <a class="text-[1.15rem] font-semibold text-ink hover:text-brand" href={`/k3/artikel/${a.id}/`}>{a.data.title}</a>
+            <p class="mt-1 text-[0.95rem] text-ink-soft"><time datetime={a.data.pubDate.toISOString().slice(0, 10)}>{formatTanggal(a.data.pubDate)}</time> · {a.data.kategori}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- 06 · TANYA JAWAB -->
   <section class="wrap" id="tanya-jawab" data-sc-act="flow" style="padding-block: clamp(4.5rem, 10vw, 8rem)">
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
       <div class="lg:col-span-5">
         <p class="label">06 · Tanya jawab</p>
-        <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Pertanyaan yang paling sering muncul.</h2>
+        <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Pertanyaan umum tentang sertifikasi K3.</h2>
         <div data-sc-in>
           <p class="mt-8 max-w-[40ch] text-[1.05rem] leading-relaxed text-ink-soft">Lima dari {semuaFaq.length} pertanyaan. Jawaban lengkap beserta tautan sumbernya ada di halaman tanya jawab.</p>
           <p class="mt-6"><a class="font-semibold text-brand" href="/k3/tanya-jawab/">Semua pertanyaan →</a></p>
