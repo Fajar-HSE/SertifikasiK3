@@ -20,7 +20,7 @@ Dalam percakapan sehari-hari, AK3 Umum dapat merujuk pada:
 
 Keduanya bisa saling mendukung, tetapi tidak identik. Sebelum membayar, minta penjelasan tertulis mengenai nama dokumen yang diterbitkan, siapa penerbitnya, dan apakah dokumen tersebut dapat diverifikasi secara publik.
 
-Perlu dibedakan pula dengan penunjukan Ahli K3 oleh instansi pemerintah. Pasal 10 Peraturan Pemerintah Nomor 50 Tahun 2012 menyebutkan bahwa sumber daya manusia di bidang K3 perlu memiliki kompetensi kerja yang dibuktikan dengan sertifikat dan kewenangan yang dibuktikan dengan surat izin kerja atau operasi dan atau surat penunjukan dari instansi berwenang. Sertifikat kompetensi saja tidak otomatis menjadi surat kewenangan.
+Perlu dibedakan pula dengan penunjukan Ahli K3 oleh instansi pemerintah. Pasal 10 [Peraturan Pemerintah Nomor 50 Tahun 2012](https://peraturan.go.id/id/pp-no-50-tahun-2012) menyebutkan bahwa sumber daya manusia di bidang K3 perlu memiliki kompetensi kerja yang dibuktikan dengan sertifikat dan kewenangan yang dibuktikan dengan surat izin kerja atau operasi dan atau surat penunjukan dari instansi berwenang. Sertifikat kompetensi saja tidak otomatis menjadi surat kewenangan.
 
 ## Persyaratan yang umum diminta
 
@@ -43,7 +43,7 @@ Berikut urutan yang umum. Rinciannya dapat berbeda antar LSP, jadi jadikan ini k
 3. **Ikuti jalur persiapan bila diperlukan.** Sebagian skema memasukkan pelatihan sebagai bagian dari jalur. Ada pula jalur pengakuan kompetensi sebelumnya atau uji langsung bagi peserta yang memenuhi syarat pengalaman.
 4. **Jalani penilaian oleh asesor.** Asesor kompetensi adalah pihak yang berwenang melakukan penilaian. Pelatih belum tentu asesor. Metodenya dapat berupa uji tertulis, wawancara, observasi praktik, penilaian portofolio, atau kombinasi.
 5. **Terima hasil dan dokumen.** Jika dinyatakan kompeten, sertifikat diterbitkan oleh LSP. Jika belum, Anda biasanya mendapat umpan balik tentang unit yang belum terpenuhi serta ketentuan uji ulang.
-6. **Verifikasi sertifikat.** Gunakan layanan resmi BNSP dengan nomor blanko atau nomor sertifikat. Cocokkan nama, skema, penerbit, dan masa berlaku.
+6. **Verifikasi sertifikat.** Gunakan [layanan resmi BNSP](https://bnsp.go.id/check-certification) dengan nomor blanko atau nomor sertifikat. Cocokkan nama, skema, penerbit, dan masa berlaku.
 
 Baca juga gambaran umum [alur sertifikasi K3](/k3/alur-sertifikasi/) dan [tanya jawab](/k3/tanya-jawab/).
 

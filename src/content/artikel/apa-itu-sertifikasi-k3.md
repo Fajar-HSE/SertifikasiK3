@@ -13,7 +13,7 @@ Sertifikasi K3 sering disebut dalam pengumuman lowongan kerja, brosur pelatihan,
 
 ## Pengertian dasar
 
-Keselamatan dan kesehatan kerja, disingkat K3, adalah segala kegiatan untuk menjamin dan melindungi keselamatan serta kesehatan tenaga kerja melalui upaya pencegahan kecelakaan kerja dan penyakit akibat kerja. Pengertian ini tercantum dalam Pasal 1 Peraturan Pemerintah Nomor 50 Tahun 2012 tentang Penerapan Sistem Manajemen Keselamatan dan Kesehatan Kerja.
+Keselamatan dan kesehatan kerja, disingkat K3, adalah segala kegiatan untuk menjamin dan melindungi keselamatan serta kesehatan tenaga kerja melalui upaya pencegahan kecelakaan kerja dan penyakit akibat kerja. Pengertian ini tercantum dalam Pasal 1 [Peraturan Pemerintah Nomor 50 Tahun 2012](https://peraturan.go.id/id/pp-no-50-tahun-2012) tentang Penerapan Sistem Manajemen Keselamatan dan Kesehatan Kerja.
 
 Sertifikasi kompetensi kerja adalah proses penilaian dan pengakuan terhadap kompetensi seseorang. Pengakuan diberikan setelah peserta memenuhi persyaratan skema dan dinyatakan kompeten pada unit kompetensi yang diujikan. Dalam praktiknya, sertifikat kompetensi kerja diterbitkan oleh Lembaga Sertifikasi Profesi, disingkat LSP, yang memiliki lisensi dari Badan Nasional Sertifikasi Profesi, disingkat BNSP, untuk ruang lingkup tertentu.
 
@@ -48,11 +48,11 @@ Jawaban atas keenam pertanyaan ini lebih menentukan daripada klaim "lulus pasti"
 
 Satu okupasi dapat memiliki lebih dari satu penamaan skema di LSP berbeda. Perbedaan biasanya terletak pada unit kompetensi, sektor pekerjaan, dan metode uji. Misalnya, skema Ahli K3 Umum dipakai lintas sektor, sementara skema Ahli K3 Konstruksi dan Ahli K3 Migas mengarah pada lingkungan kerja dengan bahaya spesifik. Lihat [perbedaan AK3 Umum, Konstruksi, dan Migas](/k3/artikel/perbedaan-ak3-umum-konstruksi-migas/).
 
-Yang sering terlewat adalah hubungan antara kompetensi dan kewenangan. Pasal 10 Peraturan Pemerintah Nomor 50 Tahun 2012 menyebutkan bahwa sumber daya manusia di bidang K3 harus memiliki kompetensi kerja yang dibuktikan dengan sertifikat **dan** kewenangan di bidang K3 yang dibuktikan dengan surat izin kerja atau operasi dan atau surat penunjukan dari instansi yang berwenang. Jadi, memiliki sertifikat kompetensi tidak otomatis memberikan kewenangan untuk menjalankan peran tertentu.
+Yang sering terlewat adalah hubungan antara kompetensi dan kewenangan. Pasal 10 [Peraturan Pemerintah Nomor 50 Tahun 2012](https://peraturan.go.id/id/pp-no-50-tahun-2012) menyebutkan bahwa sumber daya manusia di bidang K3 harus memiliki kompetensi kerja yang dibuktikan dengan sertifikat **dan** kewenangan di bidang K3 yang dibuktikan dengan surat izin kerja atau operasi dan atau surat penunjukan dari instansi yang berwenang. Jadi, memiliki sertifikat kompetensi tidak otomatis memberikan kewenangan untuk menjalankan peran tertentu.
 
 ## Verifikasi adalah bagian dari sertifikasi
 
-Sertifikat yang tidak dapat diverifikasi kehilangan nilinya sebagai bukti. BNSP menyediakan layanan pengecekan sertifikat kompetensi melalui nomor blanko atau nomor sertifikat. Cocokkan nama pemilik, skema, LSP penerbit, dan masa berlaku. Tautan resmi tersedia di [direktori verifikasi](/k3/direktori/).
+Sertifikat yang tidak dapat diverifikasi kehilangan nilainya sebagai bukti. BNSP menyediakan [layanan pengecekan sertifikat kompetensi](https://bnsp.go.id/check-certification) melalui nomor blanko atau nomor sertifikat. Cocokkan nama pemilik, skema, LSP penerbit, dan masa berlaku. Tautan resmi tersedia di [direktori verifikasi](/k3/direktori/).
 
 Portal ini tidak menerbitkan sertifikat dan tidak menentukan biaya pelatihan. Kami hanya membantu Anda membaca peta informasi agar pertanyaan yang Anda bawa ke penyelenggara lebih tepat.
 
