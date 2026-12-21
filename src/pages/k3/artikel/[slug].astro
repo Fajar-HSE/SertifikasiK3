@@ -1,9 +1,12 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
+import { Image, getImage } from "astro:assets";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
 import CtaBand from "../../../components/CtaBand.astro";
 import { heroFor, formatTanggal, semuaArtikel } from "../../../lib/artikel";
+import { site } from "../../../config/site";
+import { ids, imageObject } from "../../../lib/schema";
 
 export async function getStaticPaths() {
   const items = await getCollection("artikel");
@@ -19,6 +22,10 @@ const { Content } = await render(entry);
 const hero = heroFor(entry);
 const lain = (await semuaArtikel()).filter((a) => a.id !== entry.id).slice(0, 3);
 const updated = entry.data.updatedDate ?? entry.data.pubDate;
+const heroJpg = await getImage({ src: hero, width: 1280, format: "jpg" });
+const heroUrl = new URL(heroJpg.src, site.url).toString();
+const pageUrl = `${site.url}/k3/artikel/${entry.id}/`;
+const kataJumlah = (entry.body ?? "").split(/\s+/).filter(Boolean).length;
 ---
 
 <BaseLayout
@@ -26,20 +33,34 @@ const updated = entry.data.updatedDate ?? entry.data.pubDate;
   description={entry.data.description}
   type="article"
   ogImage={`/og/og-${entry.id}.jpg`}
-  ogImageAlt={entry.data.title}
+  ogImageAlt={`Kartu pratinjau artikel: ${entry.data.title}`}
   publishedTime={entry.data.pubDate}
   modifiedTime={updated}
   jsonLd={{
-    "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${pageUrl}#artikel`,
     headline: entry.data.title,
     description: entry.data.description,
     datePublished: entry.data.pubDate.toISOString(),
     dateModified: updated.toISOString(),
     inLanguage: "id",
-    author: { "@type": "Organization", name: "Tim Redaksi SertifikasiK3" },
-    publisher: { "@type": "Organization", name: "SertifikasiK3", url: "https://sertifikasik3.my.id" },
-    mainEntityOfPage: Astro.url.toString(),
+    articleSection: entry.data.kategori,
+    wordCount: kataJumlah,
+    url: pageUrl,
+    mainEntityOfPage: { "@id": `${pageUrl}#halaman` },
+    isPartOf: { "@id": ids.web },
+    author: { "@id": ids.org },
+    publisher: { "@id": ids.org },
+    image: [
+      imageObject({
+        url: heroUrl,
+        width: Number(heroJpg.attributes.width ?? hero.width),
+        height: Number(heroJpg.attributes.height ?? hero.height),
+        caption: entry.data.heroAlt,
+      }),
+      `${site.url}/og/og-${entry.id}.jpg`,
+    ],
+    thumbnailUrl: heroUrl,
   }}
 >
   <section class="page-hero">
@@ -62,8 +83,8 @@ const updated = entry.data.updatedDate ?? entry.data.pubDate;
 
   <div class="page-body">
     <figure class="figure" style="margin-bottom:2.5rem">
-      <img class="article-hero" src={hero.src} width={hero.width} height={hero.height} alt={entry.data.heroAlt} />
-      <figcaption class="media-caption">{entry.data.heroAlt} Sumber: {entry.data.heroCredit}. Rincian lisensi di halaman <a href="/kredit/">kredit gambar</a>.</figcaption>
+      <Image class="article-hero" src={hero} widths={[640, 960, 1280]} sizes="(min-width: 64rem) 60rem, 100vw" format="webp" loading="eager" fetchpriority="high" alt={entry.data.heroAlt} />
+      <figcaption class="media-caption">Foto: {entry.data.heroCredit}.</figcaption>
     </figure>
 
     <article class="prose">

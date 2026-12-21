@@ -4,9 +4,9 @@ description: "Pengertian sertifikasi keselamatan dan kesehatan kerja, perbedaan 
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Dasar K3"
-hero: "../../assets/img/training-class.jpg"
-heroAlt: "Peserta pelatihan keselamatan kerja duduk di kelas dengan bahan paparan di dinding."
-heroCredit: "US Department of Labor, public domain, Wikimedia Commons"
+hero: "../../assets/photos/sesi-materi-kelas-pelatihan-k3.jpg"
+heroAlt: "Peserta pelatihan K3 duduk di meja berderet dalam ruang kelas berdinding biru dengan proyektor di langit-langit"
+heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 
 Sertifikasi K3 sering disebut dalam pengumuman lowongan kerja, brosur pelatihan, dan persyaratan proyek. Sayangnya, satu istilah itu dipakai untuk beberapa dokumen yang berbeda. Memahami perbedaannya membantu Anda memilih jalur yang sesuai dengan pekerjaan, bukan sekadar mengumpulkan nama sertifikat.

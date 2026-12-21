@@ -1,0 +1,61 @@
+---
+// Helm 3D dekoratif. Three.js dimuat malas (setelah idle dan saat terlihat).
+// Tanpa JS/WebGL atau saat "kurangi gerak": hanya ilustrasi SVG statis / satu bingkai diam.
+---
+
+<div class="helmet-panel" data-helmet>
+  <span class="crosshair" style="left:1rem;bottom:1rem" aria-hidden="true"></span>
+  <span class="helmet-tag helmet-tag--tl" aria-hidden="true">Gbr. 00</span>
+  <span class="helmet-tag helmet-tag--tr" aria-hidden="true">Ilustrasi 3D</span>
+  <span class="helmet-tag helmet-tag--br" aria-hidden="true">Helm pengaman · gerakkan kursor</span>
+
+  <svg class="helmet-fallback" viewBox="0 0 400 408" role="img" aria-label="Ilustrasi helm pengaman berwarna oranye">
+    <ellipse cx="200" cy="326" rx="118" ry="14" fill="#000" opacity="0.35"></ellipse>
+    <path d="M92 292v-40c0-62 48-108 108-108s108 46 108 108v40z" fill="#F26B0F"></path>
+    <path d="M200 144c-14 0-24 6-24 6v142h48V150s-10-6-24-6z" fill="#D95A05"></path>
+    <rect x="70" y="288" width="260" height="22" fill="#F2B705"></rect>
+    <rect x="70" y="306" width="260" height="6" fill="#073D27" opacity="0.5"></rect>
+  </svg>
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<script>
+  const panel = document.querySelector<HTMLElement>("[data-helmet]");
+  const canvas = panel?.querySelector("canvas");
+
+  if (panel && canvas) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let started = false;
+
+    const start = async () => {
+      if (started) return;
+      started = true;
+      try {
+        const { mountHelmet } = await import("../scripts/helmet");
+        const ok = mountHelmet(panel, canvas as HTMLCanvasElement, { reduceMotion: reduce });
+        if (ok) panel.classList.add("is-live");
+      } catch {
+        /* Tetap tampilkan SVG statis. */
+      }
+    };
+
+    const idle = (fn: () => void) =>
+      "requestIdleCallback" in window
+        ? (window as any).requestIdleCallback(fn, { timeout: 2500 })
+        : setTimeout(fn, 600);
+
+    idle(() => {
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            start();
+          }
+        });
+        io.observe(panel);
+      } else {
+        start();
+      }
+    });
+  }
+</script>

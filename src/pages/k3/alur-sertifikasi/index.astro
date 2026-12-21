@@ -38,8 +38,21 @@ const langkah = [
 ---
 
 <BaseLayout
-  title="Alur Sertifikasi K3"
-  description="Tahapan sertifikasi kompetensi K3 dari menentukan kebutuhan hingga memverifikasi sertifikat di kanal resmi BNSP."
+  title="Alur Sertifikasi K3: Tahapan, Dokumen, Verifikasi"
+  description="Enam tahap sertifikasi kompetensi K3: tentukan kebutuhan, pilih skema dan LSP, siapkan dokumen, jalani asesmen, lalu verifikasi sertifikat di BNSP."
+  jsonLd={{
+    "@type": "HowTo",
+    name: "Cara mengikuti sertifikasi kompetensi K3",
+    description: "Tahapan sertifikasi kompetensi K3 dari menentukan kebutuhan sampai memverifikasi dokumen yang diterbitkan.",
+    inLanguage: "id",
+    step: langkah.map((l, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: l.judul,
+      text: l.isi,
+      url: `https://sertifikasik3.my.id/k3/alur-sertifikasi/#langkah-${l.n}`,
+    })),
+  }}
 >
   <section class="page-hero">
     <div class="page-hero__inner">

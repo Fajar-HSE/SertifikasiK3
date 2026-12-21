@@ -8,8 +8,21 @@ const groups = ["Verifikasi", "Lembaga", "Regulasi", "Standar"];
 ---
 
 <BaseLayout
-  title="Direktori Verifikasi Sertifikasi K3"
-  description="Tautan resmi untuk memeriksa sertifikat kompetensi, membaca regulasi K3, dan menemukan informasi lembaga terkait."
+  title="Cara Cek Sertifikat K3 dan Direktori Resmi"
+  description="Tautan resmi untuk mengecek keaslian sertifikat kompetensi di BNSP, membaca regulasi K3, dan menemukan lembaga serta standar terkait."
+  pageType="CollectionPage"
+  jsonLd={{
+    "@type": "ItemList",
+    name: "Direktori verifikasi dan rujukan resmi sertifikasi K3",
+    numberOfItems: direktori.length,
+    itemListElement: direktori.map((d, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: `${d.nama} (${d.organisasi})`,
+      url: d.url,
+      description: d.ringkas,
+    })),
+  }}
 >
   <section class="page-hero">
     <div class="page-hero__inner">

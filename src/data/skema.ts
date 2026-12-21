@@ -8,8 +8,6 @@ export type Skema = {
   untukSiapa: string[];
   fokus: string[];
   catatan: string;
-  image: string;
-  imageAlt: string;
   artikelSlug: string;
   artikelJudul: string;
 };
@@ -36,9 +34,6 @@ export const skema: Skema[] = [
     ],
     catatan:
       "Sebutan AK3 Umum sering dipakai untuk dua jalur yang mirip tetapi tidak identik: pelatihan dan penunjukan oleh Kementerian Ketenagakerjaan, serta sertifikasi kompetensi oleh LSP berlisensi BNSP. Tanyakan dokumen apa yang diterbitkan dan siapa penerbitnya.",
-    image: "training-class.jpg",
-    imageAlt:
-      "Peserta pelatihan keselamatan duduk di kelas dengan bahan paparan di dinding.",
     artikelSlug: "syarat-dan-alur-ak3-umum",
     artikelJudul: "Syarat dan Alur AK3 Umum: Apa yang Perlu Disiapkan",
   },
@@ -63,9 +58,6 @@ export const skema: Skema[] = [
     ],
     catatan:
       "Ketentuan kompetensi dan kewajiban personel mengikuti regulasi sektor pekerjaan umum dan perumahan rakyat. Pastikan skema LSP sesuai dengan peran proyek yang Anda incar.",
-    image: "scaffold-silhouette.jpg",
-    imageAlt:
-      "Dua pekerja berada di antara rangka perancah di lokasi konstruksi saat matahari terbit.",
     artikelSlug: "perbedaan-ak3-umum-konstruksi-migas",
     artikelJudul: "Perbedaan AK3 Umum, Konstruksi, dan Migas",
   },
@@ -90,9 +82,6 @@ export const skema: Skema[] = [
     ],
     catatan:
       "Sektor migas memiliki ketentuan keselamatan tersendiri. Selain sertifikat kompetensi, peran tertentu dapat memerlukan pemenuhan persyaratan dari regulator atau operator. Konfirmasi keduanya sebelum mendaftar.",
-    image: "oil-gas.jpg",
-    imageAlt:
-      "Pekerja berseragam keselamatan berjalan di fasilitas industri minyak dan gas.",
     artikelSlug: "perbedaan-ak3-umum-konstruksi-migas",
     artikelJudul: "Perbedaan AK3 Umum, Konstruksi, dan Migas",
   },
@@ -117,9 +106,6 @@ export const skema: Skema[] = [
     ],
     catatan:
       "Skema ini adalah kompetensi K3 untuk lingkungan kerja. Ini berbeda dari sertifikasi kompetensi pengelolaan lingkungan hidup atau penyusunan dokumen lingkungan seperti AMDAL.",
-    image: "hazmat-briefing.jpg",
-    imageAlt:
-      "Petugas mengenakan pakaian pelindung bahan berbahaya mengikuti pengarahan di depan rekan kerja.",
     artikelSlug: "apa-itu-sertifikasi-k3",
     artikelJudul: "Apa Itu Sertifikasi K3? Dasar yang Perlu Dipahami",
   },
@@ -144,9 +130,6 @@ export const skema: Skema[] = [
     ],
     catatan:
       "Untuk peran teknis tertentu, ketentuan dinas penanggulangan kebakaran setempat atau regulator sektor dapat berlaku. Periksa ruang lingkup skema dan persyaratan daerah Anda.",
-    image: "fire-training.jpg",
-    imageAlt:
-      "Peserta latihan memadamkan api simulasi dengan alat pemadam api ringan.",
     artikelSlug: "apa-itu-sertifikasi-k3",
     artikelJudul: "Apa Itu Sertifikasi K3? Dasar yang Perlu Dipahami",
   },
@@ -171,9 +154,6 @@ export const skema: Skema[] = [
     ],
     catatan:
       "Ketersediaan dan penamaan skema dapat berbeda antar LSP. Untuk pekerjaan tertentu, kompetensi teknis khusus atau lisensi tambahan mungkin diminta oleh pemberi kerja.",
-    image: "rope-access.jpg",
-    imageAlt:
-      "Pekerja menggunakan tali dan harness turun dari langit-langit fasilitas latihan penyelamatan.",
     artikelSlug: "apa-itu-sertifikasi-k3",
     artikelJudul: "Apa Itu Sertifikasi K3? Dasar yang Perlu Dipahami",
   },

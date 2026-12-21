@@ -4,9 +4,9 @@ description: "Gambaran jalur Ahli K3 Umum, dokumen yang umum diminta, tahapan pe
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Alur sertifikasi"
-hero: "../../assets/img/training-class.jpg"
-heroAlt: "Peserta pelatihan keselamatan duduk mengikuti paparan di ruang kelas."
-heroCredit: "US Department of Labor, public domain, Wikimedia Commons"
+hero: "../../assets/photos/peserta-pelatihan-mengerjakan-latihan.jpg"
+heroAlt: "Peserta pelatihan K3 mengerjakan latihan tertulis di meja berderet dalam ruang kelas"
+heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 
 Ahli K3 Umum, sering disingkat AK3 Umum, adalah salah satu jalur kompetensi K3 yang paling sering dicari. Nama ini juga paling mudah tertukar, karena digunakan baik untuk pelatihan maupun untuk sertifikasi kompetensi kerja. Artikel ini memisahkan keduanya dan merangkum hal yang biasanya perlu Anda siapkan.

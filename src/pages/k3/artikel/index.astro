@@ -10,8 +10,20 @@ const kategori = [...new Set(artikel.map((a) => a.data.kategori))];
 ---
 
 <BaseLayout
-  title="Artikel K3"
-  description="Bacaan tentang dasar sertifikasi K3, syarat dan alur AK3 Umum, perbandingan skema, SMK3, ISO 45001, dan ringkasan PP 50/2012."
+  title="Artikel Sertifikasi K3: Dasar, Skema, SMK3, ISO 45001"
+  description="Bacaan bersumber regulasi: dasar sertifikasi K3, syarat dan alur AK3 Umum, perbedaan skema, SMK3 dibanding ISO 45001, dan ringkasan PP 50/2012."
+  pageType="CollectionPage"
+  jsonLd={{
+    "@type": "ItemList",
+    name: "Artikel sertifikasi K3",
+    numberOfItems: artikel.length,
+    itemListElement: artikel.map((a, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: a.data.title,
+      url: `https://sertifikasik3.my.id/k3/artikel/${a.id}/`,
+    })),
+  }}
 >
   <section class="page-hero">
     <div class="page-hero__inner">
@@ -25,7 +37,7 @@ const kategori = [...new Set(artikel.map((a) => a.data.kategori))];
   <div class="page-body">
     <section class="page-section">
       <p class="eyebrow">Topik</p>
-      <p style="color:#4A5C75">{kategori.join(" · ")}</p>
+      <p style="color:var(--color-ink-soft)">{kategori.join(" · ")}</p>
     </section>
 
     <section class="page-section">

@@ -1,0 +1,74 @@
+/*
+  Mekanisme ScrollCraft (public/scrollcraft/scrollcraft.js).
+  Hanya bagian "devices" dari scrollcraft.css. Tidak memuat reset, warna, atau huruf bawaannya.
+  Gaya halaman ada di global.css.
+*/
+
+.sc-act--pinned { position: relative; }
+.sc-stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: clip;
+  z-index: var(--sc-z-stage, 1);
+}
+
+/* Keadaan awal sebelum mesin membaca scroll. Dilepas bila JS gagal (kelas sc-fail). */
+html.js:not(.sc-fail) [data-sc-cue] { opacity: 0; will-change: opacity, transform; }
+html.js:not(.sc-fail) [data-sc-in],
+html.js:not(.sc-fail) [data-sc-stagger] > * {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 900ms var(--sc-ease-out), transform 1000ms var(--sc-ease-out),
+    translate 500ms var(--sc-ease-out), box-shadow 500ms var(--sc-ease-out), border-color 300ms;
+}
+html.js:not(.sc-fail) [data-sc-in].sc-in,
+html.js:not(.sc-fail) [data-sc-stagger] > .sc-in { opacity: 1; transform: none; }
+
+/* pemecah teks kinetik */
+.sc-split { display: inline-block; overflow: hidden; vertical-align: top; }
+.sc-split--line { display: block; padding-bottom: 0.16em; margin-bottom: -0.16em; }
+.sc-split__i { display: inline-block; will-change: transform, opacity; }
+.sc-is-split { opacity: 1 !important; }
+
+/* rel horizontal */
+[data-sc-pan] { display: flex; will-change: transform; }
+
+[data-sc-reveal] { will-change: clip-path; }
+[data-sc-parallax] { will-change: transform; }
+
+/* perangkat penunjuk */
+[data-sc-tilt] { transform-style: preserve-3d; will-change: transform; }
+[data-sc-magnet] { will-change: transform; }
+[data-sc-spotlight] { isolation: isolate; }
+:where([data-sc-spotlight]) { position: relative; }
+[data-sc-spotlight]::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; border-radius: inherit;
+  background: radial-gradient(
+    24rem 24rem at calc(var(--sc-mx, 0.5) * 100%) calc(var(--sc-my, 0.5) * 100%),
+    color-mix(in oklab, var(--sc-accent) 13%, transparent), transparent 70%);
+  opacity: 0; transition: opacity var(--sc-d-slow, 420ms) var(--sc-ease-out);
+}
+[data-sc-spotlight]:hover::after { opacity: 1; }
+
+/* Gerak dikurangi, atau mesin gagal: rel menjadi area gulir biasa agar semua tetap terjangkau. */
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-sc-in], html.js [data-sc-stagger] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html.js [data-sc-cue], html.js .sc-split__i { opacity: 1 !important; transform: none !important; }
+  [data-sc-parallax], [data-sc-pan], .sc-split__i { transform: none !important; }
+  [data-sc-reveal] { clip-path: none !important; }
+  [data-sc-spotlight]::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-sc-act="pan"] { height: auto !important; }
+  [data-sc-act="pan"] .sc-stage, [data-sc-act="pan"] [data-sc-stage] { position: static; height: auto; padding-block: 2rem; }
+  [data-sc-act="pan"] .sc-stage, [data-sc-act="pan"] [data-sc-stage] {
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  }
+  [data-sc-pan] > * { scroll-snap-align: center; }
+}
+html.sc-fail [data-sc-act="pan"] .sc-stage, html.sc-fail [data-sc-act="pan"] [data-sc-stage] {
+  position: static; height: auto; overflow-x: auto; padding-block: 2rem; scroll-snap-type: x proximity;
+}
+html.sc-fail [data-sc-act="pan"] { height: auto !important; }
+
+.btn[data-sc-magnet] { transition-property: background-color, color, border-color; }

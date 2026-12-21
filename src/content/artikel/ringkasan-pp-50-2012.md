@@ -4,9 +4,9 @@ description: "Poin penting Peraturan Pemerintah Nomor 50 Tahun 2012: siapa wajib
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Regulasi"
-hero: "../../assets/img/foreman.jpg"
-heroAlt: "Seorang pengawas lapangan di lokasi kerja mengenakan alat pelindung diri."
-heroCredit: "EU-Ukraine Cooperation, CC BY-SA 2.0, Flickr"
+hero: "../../assets/photos/safety-briefing-pelatihan-k3-industri.jpg"
+heroAlt: "Instruktur memberi pengarahan keselamatan kepada peserta pelatihan K3 berhelm putih di bengkel dengan overhead crane"
+heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 
 Peraturan Pemerintah Nomor 50 Tahun 2012 tentang Penerapan Sistem Manajemen Keselamatan dan Kesehatan Kerja adalah salah satu dasar utama pengelolaan K3 di Indonesia. Artikel ini merangkum bagian yang paling sering ditanyakan. Untuk kepentingan hukum, bacalah naskah resminya melalui tautan di akhir artikel.

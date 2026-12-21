@@ -1,8 +1,7 @@
 ---
-import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/inter";
 import "../styles/global.css";
 import { site } from "../config/site";
+import { ids, imageObject, organizationNode, webSiteNode, stripContext } from "../lib/schema";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
@@ -11,14 +10,31 @@ interface Props {
   description?: string;
   canonical?: string;
   type?: "website" | "article";
+  /** Simpul JSON-LD khusus halaman (Article, HowTo, ItemList, dan sebagainya). */
   jsonLd?: unknown;
-  landing?: boolean;
+  /** Jenis simpul halaman utama di @graph (WebPage, CollectionPage, FAQPage, AboutPage, ContactPage). */
+  pageType?: string;
+  /** Properti tambahan untuk simpul halaman utama, misalnya mainEntity pada FAQPage. */
+  pageData?: Record<string, unknown>;
   noindex?: boolean;
   ogImage?: string;
   ogImageAlt?: string;
   publishedTime?: Date | string;
   modifiedTime?: Date | string;
+  /** Muat mesin ScrollCraft (animasi gulir). Hanya halaman yang memakai atribut data-sc-*. */
+  motion?: boolean;
 }
+
+/** Gambar pratinjau per halaman. Halaman yang tidak terdaftar memakai gambar bawaan situs. */
+const ogByPath: Record<string, string> = {
+  "/k3": "/og/og-k3.jpg",
+  "/k3/jenis-sertifikasi": "/og/og-jenis-sertifikasi.jpg",
+  "/k3/alur-sertifikasi": "/og/og-alur-sertifikasi.jpg",
+  "/k3/tanya-jawab": "/og/og-tanya-jawab.jpg",
+  "/k3/direktori": "/og/og-direktori.jpg",
+  "/k3/artikel": "/og/og-artikel.jpg",
+  "/tentang": "/og/og-tentang.jpg",
+};
 
 const {
   title,
@@ -26,58 +42,78 @@ const {
   canonical,
   type = "website",
   jsonLd,
-  landing = false,
+  pageType = "WebPage",
+  pageData = {},
   noindex = false,
-  ogImage: ogImagePath = site.ogImage,
-  ogImageAlt = site.name,
+  ogImage: ogImageProp,
+  ogImageAlt: ogImageAltProp,
   publishedTime,
   modifiedTime,
+  motion = false,
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
-const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const withSuffix = `${title} · ${site.name}`;
+// Judul yang terlalu panjang dipotong mesin pencari: buang akhiran merek bila melewati 62 karakter.
+const fullTitle = title === site.name || withSuffix.length > 62 ? title : withSuffix;
 const canonicalUrl = canonical ?? new URL(path + (path === "/" ? "" : "/"), site.url).toString();
+const ogImagePath = ogImageProp ?? ogByPath[path] ?? site.ogImage;
+const ogImageAlt = ogImageAltProp ?? `Kartu pratinjau ${site.name}: ${title}`;
 const ogImage = new URL(ogImagePath, site.url).toString();
 const isoDate = (value: Date | string | undefined) =>
   value ? new Date(value).toISOString() : undefined;
-const ld =
-  jsonLd === undefined
-    ? [
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: site.name,
-          url: site.url,
-          description: site.description,
-          email: site.email,
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: site.name,
-          url: site.url,
-          inLanguage: site.lang,
-        },
-      ]
-    : Array.isArray(jsonLd)
-      ? jsonLd
-      : [jsonLd];
+
+const extra = (jsonLd === undefined ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map(stripContext);
+const primaryImageId = `${canonicalUrl}#gambar-utama`;
+const pageNode = {
+  "@type": pageType,
+  "@id": `${canonicalUrl}#halaman`,
+  url: canonicalUrl,
+  name: fullTitle,
+  description,
+  inLanguage: site.lang,
+  isPartOf: { "@id": ids.web },
+  about: { "@id": ids.org },
+  publisher: { "@id": ids.org },
+  primaryImageOfPage: { "@id": primaryImageId },
+  image: { "@id": primaryImageId },
+  ...(isoDate(publishedTime) ? { datePublished: isoDate(publishedTime) } : {}),
+  ...(isoDate(modifiedTime) ? { dateModified: isoDate(modifiedTime) } : {}),
+  ...pageData,
+};
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationNode(),
+    webSiteNode(),
+    pageNode,
+    imageObject({ id: primaryImageId, url: ogImage, width: 1200, height: 630, caption: ogImageAlt }),
+    ...extra,
+  ],
+};
 const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
-<html lang={site.lang}>
+<html lang={site.lang} data-theme="berkas">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content={site.themeColor} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1"} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <meta name="application-name" content={site.name} />
+    <meta name="author" content={site.editorialTeam} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {landing && <link rel="stylesheet" href="/scrollcraft/scrollcraft.css" />}
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <link rel="alternate" hreflang="id" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
@@ -91,6 +127,7 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={site.locale} />
+    {type === "article" && <meta property="article:author" content={site.editorialTeam} />}
     {type === "article" && isoDate(publishedTime) && (
       <meta property="article:published_time" content={isoDate(publishedTime)} />
     )}
@@ -113,12 +150,61 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
       ></script>
     )}
   </head>
-  <body class={landing ? "landing" : undefined}>
+  <body>
     <a class="skip-link" href="#main">Lewati ke isi utama</a>
-    {!landing && <Header />}
-    <main id="main">
+    <Header />
+    <main id="main" class="site-main">
       <slot />
     </main>
-    {!landing && <Footer />}
+    <Footer />
+    {motion && (
+      <>
+        <script is:inline src="/scrollcraft/scrollcraft.js"></script>
+        <script is:inline>
+          (function () {
+            var root = document.documentElement;
+            try {
+              if (window.ScrollCraft) window.ScrollCraft.mount(document.body);
+              else root.classList.add("sc-fail");
+            } catch (e) {
+              root.classList.add("sc-fail");
+            }
+          })();
+        </script>
+      </>
+    )}
+    <script>
+      import Lenis from "lenis";
+
+      /* Gulir lembut (inersia). Mati bila pengguna meminta gerak dikurangi. Sentuhan tetap native. */
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const lenis = new Lenis({
+          autoRaf: true,
+          lerp: 0.085,
+          wheelMultiplier: 0.95,
+          anchors: { offset: -96 },
+        });
+        (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+      }
+    </script>
+    <script>
+      const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      if ("IntersectionObserver" in window && targets.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-in");
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        );
+        targets.forEach((t) => io.observe(t));
+      } else {
+        targets.forEach((t) => t.classList.add("is-in"));
+      }
+    </script>
   </body>
 </html>
