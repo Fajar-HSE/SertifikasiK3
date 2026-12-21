@@ -3,10 +3,21 @@
 Kertas hangat, tinta pekat, satu warna aksen. Semua permukaan bersudut membulat. Gerak halus lewat Lenis dan ScrollCraft.
 
 ## Warna
-- Kertas `#F4F0E8`, kertas-2 `#EAE5D9`, kartu `#FBF9F4`, garis `#D6CFBF`
-- Tinta `#171512`, tinta-lembut `#4A453C`, tinta-redup `#6B6558`
-- Aksen tunggal: oranye sinyal `#B93608` (di latar gelap `#FF6A2E`)
-- Tidak ada warna kedua. Jangan memakai biru bawaan Tailwind.
+Palet dari pemilik situs. Hijau adalah dasar merek, oranye satu-satunya aksen.
+- Merek: Hijau K3 `#0B5D3B`, hijau pekat `#073D27` (blok gelap, footer), hijau tint `#E3EFE8` (blok terang, hero halaman)
+- Aksen tunggal: oranye safety `#F26B0F`, hover `#D95A05`. Teks di atas oranye memakai tinta, bukan putih (kontras putih di atas oranye hanya sekitar 3:1)
+- Netral: tinta `#14201A`, abu teks `#4F5A53`, garis `#D9D6CC`, kertas `#F6F4EE`
+- Status, hanya untuk peringatan, ikon, dan rambu: bahaya `#C62828`, peringatan `#F2B705`, wajib/info `#1F5F99`
+- Tautan dan label di latar terang memakai hijau K3. Teks kecil oranye hanya di atas hijau pekat dan memakai `#FF8F4A` agar terbaca
+- Jangan memakai biru bawaan Tailwind.
+
+## Metadata dan gambar
+- Judul halaman maksimal sekitar 62 karakter; akhiran merek dibuang otomatis bila lebih panjang
+- Deskripsi 120 sampai 160 karakter, berisi jawaban inti halaman
+- JSON-LD memakai satu `@graph` (Organization, WebSite, halaman, gambar utama, lalu simpul khusus: Article, HowTo, FAQPage, ItemList, ImageGallery) dibangun di `BaseLayout.astro` dan `src/lib/schema.ts`
+- Gambar pratinjau (OG) 1200x630 dibuat sendiri dari tipografi dan palet, tanpa foto stok; peta halaman ke berkas ada di `BaseLayout.astro`
+- Alt foto: satu kalimat, maksimal sekitar 125 karakter, menjelaskan yang tampak dengan konteks pelatihan K3, tanpa nama orang. Nama berkas foto tidak memuat nama orang
+- `public/llms.txt` dibuat otomatis dari data situs
 
 ## Huruf
 - Satu keluarga: Outfit (variabel), dipakai untuk judul, isi, dan label.

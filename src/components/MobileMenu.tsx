@@ -25,7 +25,7 @@ export default function MobileMenu({ items, extra, current, ctaHref, ctaLabel, c
       <SheetTrigger asChild>
         <button
           type="button"
-          className="menu-trigger inline-flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-base-100 transition-colors hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="menu-trigger inline-flex h-10 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-white transition-colors hover:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           aria-label="Buka menu navigasi"
         >
           <Menu className="size-4" aria-hidden="true" />

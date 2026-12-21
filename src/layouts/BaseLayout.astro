@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { site } from "../config/site";
+import { ids, imageObject, organizationNode, webSiteNode, stripContext } from "../lib/schema";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
@@ -9,7 +10,12 @@ interface Props {
   description?: string;
   canonical?: string;
   type?: "website" | "article";
+  /** Simpul JSON-LD khusus halaman (Article, HowTo, ItemList, dan sebagainya). */
   jsonLd?: unknown;
+  /** Jenis simpul halaman utama di @graph (WebPage, CollectionPage, FAQPage, AboutPage, ContactPage). */
+  pageType?: string;
+  /** Properti tambahan untuk simpul halaman utama, misalnya mainEntity pada FAQPage. */
+  pageData?: Record<string, unknown>;
   noindex?: boolean;
   ogImage?: string;
   ogImageAlt?: string;
@@ -19,48 +25,72 @@ interface Props {
   motion?: boolean;
 }
 
+/** Gambar pratinjau per halaman. Halaman yang tidak terdaftar memakai gambar bawaan situs. */
+const ogByPath: Record<string, string> = {
+  "/k3": "/og/og-k3.jpg",
+  "/k3/jenis-sertifikasi": "/og/og-jenis-sertifikasi.jpg",
+  "/k3/alur-sertifikasi": "/og/og-alur-sertifikasi.jpg",
+  "/k3/tanya-jawab": "/og/og-tanya-jawab.jpg",
+  "/k3/direktori": "/og/og-direktori.jpg",
+  "/k3/artikel": "/og/og-artikel.jpg",
+  "/tentang": "/og/og-tentang.jpg",
+};
+
 const {
   title,
   description = site.description,
   canonical,
   type = "website",
   jsonLd,
+  pageType = "WebPage",
+  pageData = {},
   noindex = false,
-  ogImage: ogImagePath = site.ogImage,
-  ogImageAlt = site.name,
+  ogImage: ogImageProp,
+  ogImageAlt: ogImageAltProp,
   publishedTime,
   modifiedTime,
   motion = false,
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
-const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const withSuffix = `${title} · ${site.name}`;
+// Judul yang terlalu panjang dipotong mesin pencari: buang akhiran merek bila melewati 62 karakter.
+const fullTitle = title === site.name || withSuffix.length > 62 ? title : withSuffix;
 const canonicalUrl = canonical ?? new URL(path + (path === "/" ? "" : "/"), site.url).toString();
+const ogImagePath = ogImageProp ?? ogByPath[path] ?? site.ogImage;
+const ogImageAlt = ogImageAltProp ?? `Kartu pratinjau ${site.name}: ${title}`;
 const ogImage = new URL(ogImagePath, site.url).toString();
 const isoDate = (value: Date | string | undefined) =>
   value ? new Date(value).toISOString() : undefined;
-const ld =
-  jsonLd === undefined
-    ? [
-        {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: site.name,
-          url: site.url,
-          description: site.description,
-          email: site.email,
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: site.name,
-          url: site.url,
-          inLanguage: site.lang,
-        },
-      ]
-    : Array.isArray(jsonLd)
-      ? jsonLd
-      : [jsonLd];
+
+const extra = (jsonLd === undefined ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map(stripContext);
+const primaryImageId = `${canonicalUrl}#gambar-utama`;
+const pageNode = {
+  "@type": pageType,
+  "@id": `${canonicalUrl}#halaman`,
+  url: canonicalUrl,
+  name: fullTitle,
+  description,
+  inLanguage: site.lang,
+  isPartOf: { "@id": ids.web },
+  about: { "@id": ids.org },
+  publisher: { "@id": ids.org },
+  primaryImageOfPage: { "@id": primaryImageId },
+  image: { "@id": primaryImageId },
+  ...(isoDate(publishedTime) ? { datePublished: isoDate(publishedTime) } : {}),
+  ...(isoDate(modifiedTime) ? { dateModified: isoDate(modifiedTime) } : {}),
+  ...pageData,
+};
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationNode(),
+    webSiteNode(),
+    pageNode,
+    imageObject({ id: primaryImageId, url: ogImage, width: 1200, height: 630, caption: ogImageAlt }),
+    ...extra,
+  ],
+};
 const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
 ---
 
@@ -72,11 +102,18 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
     <meta name="theme-color" content={site.themeColor} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1"} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <meta name="application-name" content={site.name} />
+    <meta name="author" content={site.editorialTeam} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <script is:inline>document.documentElement.classList.add("js");</script>
     <link rel="alternate" hreflang="id" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
@@ -90,6 +127,7 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={site.locale} />
+    {type === "article" && <meta property="article:author" content={site.editorialTeam} />}
     {type === "article" && isoDate(publishedTime) && (
       <meta property="article:published_time" content={isoDate(publishedTime)} />
     )}

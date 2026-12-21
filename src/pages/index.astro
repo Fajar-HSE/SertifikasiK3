@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HelmetScene from "../components/HelmetScene.astro";
 import FaqAccordion from "../components/FaqAccordion";
@@ -8,6 +8,7 @@ import { skema } from "../data/skema";
 import { semuaFaq } from "../data/faq";
 import { foto } from "../data/foto";
 import { semuaArtikel } from "../lib/artikel";
+import { ids, imageObject } from "../lib/schema";
 
 const checks = [
   { name: "Identitas pemilik", desc: "Nama, tanggal lahir, dan dokumen pendukung." },
@@ -42,37 +43,43 @@ const rail = [
   foto.kelasFotoBersama, foto.latihan, foto.pubtFotoBersama, foto.manufaktur,
 ];
 
-const closeLinks = navFooterPortal.filter((item) => ["tentang", "redaksi", "kontak", "kredit", "disclaimer"].some((k) => item.href.includes(k)));
+const galeri = [foto.pabrik, foto.kelasPapanTulis, foto.crane, ...rail];
+const galeriUnik = [...new Map(galeri.map((f) => [f.src.src, f])).values()];
+const galeriGambar = await Promise.all(
+  galeriUnik.map(async (f) => ({ f, img: await getImage({ src: f.src, width: 1280, format: "jpg" }) })),
+);
+const galleryLd = [
+  {
+    "@type": "ImageGallery",
+    "@id": `${site.url}/#galeri-dokumentasi`,
+    name: "Dokumentasi kegiatan pelatihan K3",
+    description: "Foto dokumentasi kelas, praktik bengkel, dan kunjungan lapangan dalam kegiatan pelatihan K3.",
+    url: `${site.url}/#dokumentasi`,
+    inLanguage: site.lang,
+    isPartOf: { "@id": ids.web },
+    image: galeriGambar.map(({ f, img }) => ({
+      ...imageObject({
+        url: new URL(img.src, site.url).toString(),
+        width: Number(img.attributes.width ?? 1280),
+        height: Number(img.attributes.height ?? 960),
+        caption: f.alt,
+        name: f.cap,
+      }),
+      creditText: "Dokumentasi kegiatan pelatihan",
+      creator: { "@id": ids.org },
+    })),
+  },
+];
+
+const closeLinks = navFooterPortal.filter((item) => ["tentang", "redaksi", "kontak", "disclaimer"].some((k) => item.href.includes(k)));
 const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, target: whatsappIsExternal ? "_blank" : undefined };
 ---
 
 <BaseLayout
   motion
   title="Portal Informasi Sertifikasi K3 Indonesia"
-  description="Portal informasi independen tentang skema, tahapan, dokumen, dan verifikasi sertifikasi kompetensi K3 di Indonesia. Bukan lembaga sertifikasi resmi."
-  jsonLd={[
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: site.name,
-      url: site.url,
-      inLanguage: site.lang,
-      description: site.description,
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${site.url}/k3/artikel/?q={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-      email: site.email,
-      description: site.description,
-    },
-  ]}
+  description="Portal independen: 6 skema sertifikasi kompetensi K3, alur dan dokumen yang dibutuhkan, serta cara memverifikasi sertifikat di BNSP. Bukan lembaga sertifikasi."
+  jsonLd={galleryLd}
 >
   <!-- 00 · HERO -->
   <section class="wrap" style="padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem)">
@@ -86,7 +93,7 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
           <a class="btn btn-line h-12 px-7" data-sc-magnet="0.25" href="/k3/direktori/">Cara memverifikasi</a>
         </div>
         <p class="mt-6 text-[0.95rem] text-ink-soft">
-          Ada pertanyaan? <a class="text-signal" {...wa}>{ctaLabel}</a>.
+          Ada pertanyaan? <a class="text-brand" {...wa}>{ctaLabel}</a>.
         </p>
       </div>
       <div class="hero-side lg:col-span-5">
@@ -138,7 +145,7 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
         <div data-sc-in data-sc-stagger="110">
           <p class="mt-8 max-w-[52ch] text-[1.1rem] leading-relaxed text-ink-soft">Sertifikat kompetensi K3 adalah pengakuan bahwa seseorang telah dinilai terhadap unit kompetensi tertentu. Ada pula dokumen kewenangan dari instansi untuk peran tertentu. Keduanya sering disebut sertifikat K3, tetapi penerbit dan dasarnya bisa berbeda.</p>
           <p class="mt-5 max-w-[52ch] text-[1.1rem] leading-relaxed text-ink-soft">Sebelum mendaftar, kenali nama dokumennya, siapa yang menerbitkan, dan bagaimana cara memeriksanya. Tiga pertanyaan itu lebih berguna daripada janji lulus pasti.</p>
-          <p class="mt-8"><a class="font-semibold text-signal" href="/k3/artikel/apa-itu-sertifikasi-k3/">Baca dasar sertifikasi K3 →</a></p>
+          <p class="mt-8"><a class="font-semibold text-brand" href="/k3/artikel/apa-itu-sertifikasi-k3/">Baca dasar sertifikasi K3 →</a></p>
         </div>
       </div>
       <div class="grid content-start gap-6 lg:col-span-6">
@@ -196,7 +203,7 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
                 <p class="label">Berkas kompetensi · ilustrasi</p>
                 <h3>Pemeriksaan lima kolom</h3>
               </div>
-              <p class="label" style="color:var(--color-ink-mute); background:rgb(23 21 18 / 0.06)">Lembar kerja redaksi</p>
+              <p class="label" style="color:var(--color-ink-mute); background:rgb(20 32 26 / 0.06)">Lembar kerja redaksi</p>
             </div>
             <ul class="m-0 list-none p-0" data-sc-in data-sc-stagger="120">
               {checks.map((c) => (
@@ -238,7 +245,7 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
         </a>
       ))}
     </div>
-    <p class="mt-6 max-w-[70ch] text-[0.95rem] leading-relaxed text-ink-mute">Setiap LSP menetapkan unit kompetensi, metode uji, dan persyaratan peserta sesuai ruang lingkup lisensinya. Periksa kembali sebelum mendaftar. <a class="text-signal" href="/k3/jenis-sertifikasi/">Buka daftar lengkap</a>.</p>
+    <p class="mt-6 max-w-[70ch] text-[0.95rem] leading-relaxed text-ink-mute">Setiap LSP menetapkan unit kompetensi, metode uji, dan persyaratan peserta sesuai ruang lingkup lisensinya. Periksa kembali sebelum mendaftar. <a class="text-brand" href="/k3/jenis-sertifikasi/">Buka daftar lengkap</a>.</p>
   </section>
 
   <!-- 05 · DOKUMENTASI: rel foto horizontal yang tersangkut saat digulir -->
@@ -274,7 +281,7 @@ const wa = { href: waLink(), rel: whatsappIsExternal ? "noopener" : undefined, t
         <h2 class="display-2 mt-5" data-sc-cue="0.03 0.8 0.2 0.12" data-sc-kinetic="lines">Pertanyaan yang paling sering muncul.</h2>
         <div data-sc-in>
           <p class="mt-8 max-w-[40ch] text-[1.05rem] leading-relaxed text-ink-soft">Lima dari {semuaFaq.length} pertanyaan. Jawaban lengkap beserta tautan sumbernya ada di halaman tanya jawab.</p>
-          <p class="mt-6"><a class="font-semibold text-signal" href="/k3/tanya-jawab/">Semua pertanyaan →</a></p>
+          <p class="mt-6"><a class="font-semibold text-brand" href="/k3/tanya-jawab/">Semua pertanyaan →</a></p>
         </div>
       </div>
       <div class="lg:col-span-7" data-sc-in>

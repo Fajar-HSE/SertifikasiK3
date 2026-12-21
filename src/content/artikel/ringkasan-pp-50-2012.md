@@ -5,7 +5,7 @@ pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Regulasi"
 hero: "../../assets/photos/safety-briefing-pelatihan-k3-industri.jpg"
-heroAlt: "Seorang instruktur memberi pengarahan kepada peserta berhelm putih yang berdiri berjajar di bengkel dengan overhead crane."
+heroAlt: "Instruktur memberi pengarahan keselamatan kepada peserta pelatihan K3 berhelm putih di bengkel dengan overhead crane"
 heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 

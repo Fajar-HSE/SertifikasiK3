@@ -20,7 +20,7 @@ export const site = {
     "Portal informasi independen tentang skema, tahapan, dokumen, dan regulasi sertifikasi kompetensi K3 di Indonesia. Bukan lembaga sertifikasi resmi.",
   lang: "id",
   locale: "id_ID",
-  themeColor: "#F2EEE5",
+  themeColor: "#F6F4EE",
   ogImage: "/og-default.jpg",
   foundedYear: "2026",
   whatsappNumber: "6285328883511",
@@ -68,7 +68,6 @@ export const navFooterPortal = [
   { href: "/tentang/", label: "Tentang" },
   { href: "/redaksi/", label: "Redaksi" },
   { href: "/kontak/", label: "Kontak" },
-  { href: "/kredit/", label: "Kredit gambar" },
   { href: "/disclaimer/", label: "Disclaimer" },
   { href: "/kebijakan-privasi/", label: "Kebijakan privasi" },
 ] as const;

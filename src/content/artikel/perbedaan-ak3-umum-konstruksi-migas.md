@@ -5,7 +5,7 @@ pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Perbandingan"
 hero: "../../assets/photos/praktik-lapangan-overhead-crane-rigging-k3.jpg"
-heroAlt: "Peserta berhelm putih dan seragam abu-abu berdiri berjajar di bengkel, di depan sebuah kait besar overhead crane."
+heroAlt: "Peserta praktik pengangkatan dengan overhead crane berhelm putih berdiri berjajar di depan kait crane besar di bengkel"
 heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 

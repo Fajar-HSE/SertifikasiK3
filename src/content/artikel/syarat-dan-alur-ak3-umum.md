@@ -5,7 +5,7 @@ pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Alur sertifikasi"
 hero: "../../assets/photos/peserta-pelatihan-mengerjakan-latihan.jpg"
-heroAlt: "Peserta duduk di meja berderet dan menulis di atas kertas dalam ruang kelas."
+heroAlt: "Peserta pelatihan K3 mengerjakan latihan tertulis di meja berderet dalam ruang kelas"
 heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 

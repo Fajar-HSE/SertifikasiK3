@@ -6,14 +6,20 @@ import { skema } from "../../../data/skema";
 ---
 
 <BaseLayout
-  title="Jenis Sertifikasi K3"
-  description="Enam skema sertifikasi kompetensi K3: AK3 Umum, Konstruksi, Migas, Lingkungan Kerja, Kebakaran, dan Ketinggian, lengkap dengan fokus serta ruang lingkupnya."
+  title="6 Jenis Sertifikasi K3 dan Cara Memilih Skema"
+  description="Enam skema kompetensi K3: AK3 Umum, Konstruksi, Migas, Lingkungan Kerja, Kebakaran, dan Ketinggian. Lihat fokus, sasaran, dan ruang lingkup tiap skema."
+  pageType="CollectionPage"
   jsonLd={{
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Jenis Sertifikasi K3",
-    url: "https://sertifikasik3.my.id/k3/jenis-sertifikasi/",
-    description: "Daftar skema kompetensi K3 dan ruang lingkupnya.",
+    "@type": "ItemList",
+    name: "Enam skema sertifikasi kompetensi K3",
+    numberOfItems: skema.length,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    itemListElement: skema.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.nama,
+      description: item.ringkas,
+    })),
   }}
 >
   <section class="page-hero">

@@ -14,9 +14,9 @@ import {
   MathUtils,
 } from "three";
 
-const SIGNAL = 0xb93608;
-const SIGNAL_LIGHT = 0xd14513;
-const INK = 0x171512;
+const SIGNAL = 0xf26b0f;
+const SIGNAL_LIGHT = 0xd95a05;
+const INK = 0x14201a;
 
 export interface HelmetOptions {
   reduceMotion: boolean;

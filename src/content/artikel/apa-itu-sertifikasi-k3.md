@@ -5,7 +5,7 @@ pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Dasar K3"
 hero: "../../assets/photos/sesi-materi-kelas-pelatihan-k3.jpg"
-heroAlt: "Peserta duduk di meja berderet dalam ruang kelas berdinding biru dengan proyektor di langit-langit."
+heroAlt: "Peserta pelatihan K3 duduk di meja berderet dalam ruang kelas berdinding biru dengan proyektor di langit-langit"
 heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 

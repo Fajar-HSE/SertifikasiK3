@@ -24,5 +24,5 @@ collections:
       - {label: "Kategori", name: "kategori", widget: "string", default: "Dasar K3"}
       - {label: "Gambar Utama", name: "hero", widget: "image", choose_url: false}
       - {label: "Deskripsi Gambar (Alt)", name: "heroAlt", widget: "string"}
-      - {label: "Kredit Gambar (wajib, ditampilkan di artikel)", name: "heroCredit", widget: "string"}
+      - {label: "Sumber foto (wajib, ditampilkan di artikel)", name: "heroCredit", widget: "string"}
       - {label: "Isi Artikel", name: "body", widget: "markdown"}

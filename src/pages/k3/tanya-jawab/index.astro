@@ -6,21 +6,17 @@ import { faqGroups, semuaFaq } from "../../../data/faq";
 
 const faqLd = semuaFaq.map((item) => ({
   "@type": "Question",
+  "@id": `https://sertifikasik3.my.id/k3/tanya-jawab/#${item.id}`,
   name: item.pertanyaan,
   acceptedAnswer: { "@type": "Answer", text: item.jawaban.join(" ") },
 }));
 ---
 
 <BaseLayout
-  title="Tanya Jawab Sertifikasi K3"
-  description="Jawaban atas pertanyaan umum tentang sertifikasi K3, syarat peserta, LSP dan BNSP, masa berlaku, verifikasi sertifikat, serta batas peran portal ini."
-  jsonLd={{
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    name: "Tanya Jawab Sertifikasi K3",
-    url: "https://sertifikasik3.my.id/k3/tanya-jawab/",
-    mainEntity: faqLd,
-  }}
+  title="Tanya Jawab Sertifikasi K3: LSP, BNSP, Masa Berlaku"
+  description="15 jawaban ringkas tentang sertifikasi K3: syarat peserta, peran LSP dan BNSP, masa berlaku, cara cek keaslian sertifikat, dan batas peran portal ini."
+  pageType="FAQPage"
+  pageData={{ mainEntity: faqLd }}
 >
   <section class="page-hero">
     <div class="page-hero__inner">
@@ -38,7 +34,7 @@ const faqLd = semuaFaq.map((item) => ({
         <p class="lede">{group.ringkas}</p>
         <div style="margin-top:1.5rem">
           {group.items.map((item) => (
-            <article class="faq-item">
+            <article class="faq-item" id={item.id} style="scroll-margin-top:6rem">
               <h3>{item.pertanyaan}</h3>
               {item.jawaban.map((p) => <p>{p}</p>)}
               {item.tautan && item.tautan.length > 0 && (

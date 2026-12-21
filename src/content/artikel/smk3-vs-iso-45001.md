@@ -5,7 +5,7 @@ pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Sistem manajemen"
 hero: "../../assets/photos/kelas-pelatihan-k3-instruktur-papan-tulis.jpg"
-heroAlt: "Ruang kelas pelatihan: peserta berseragam biru duduk di meja berderet, seorang pengajar berdiri dekat papan tulis di sisi kanan."
+heroAlt: "Instruktur mengajar di depan papan tulis dalam kelas pelatihan K3, peserta berseragam biru duduk di meja berderet"
 heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 
