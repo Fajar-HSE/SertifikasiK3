@@ -41,6 +41,12 @@ export function organizationNode() {
       name: site.operator.name,
       url: site.operator.url,
     },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.operator.jalan,
+      addressLocality: site.operator.kota,
+      addressCountry: "ID",
+    },
     email: site.email,
     foundingDate: site.foundedYear,
     logo: imageObject({

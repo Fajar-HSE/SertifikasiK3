@@ -24,7 +24,13 @@ export const site = {
   ogImage: "/og-default.jpg",
   foundedYear: "2026",
   // Pengelola portal. Badan hukum dan alamat diisi setelah datanya dikonfirmasi pemilik.
-  operator: { name: "Training Jogja", url: "https://training-jogja.com" },
+  operator: {
+    name: "Training Jogja",
+    url: "https://training-jogja.com",
+    alamat: "Jl. Patangpuluhan No. 26A, Wirobrajan, Yogyakarta",
+    jalan: "Jl. Patangpuluhan No. 26A, Wirobrajan",
+    kota: "Yogyakarta",
+  },
   whatsappNumber: "6285328883511",
   whatsappDefaultMessage:
     "Halo SertifikasiK3, saya ingin bertanya tentang sertifikasi K3.",
