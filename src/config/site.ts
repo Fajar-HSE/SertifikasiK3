@@ -20,7 +20,7 @@ export const site = {
     "Portal informasi independen tentang skema, tahapan, dokumen, dan regulasi sertifikasi kompetensi K3 di Indonesia. Bukan lembaga sertifikasi resmi.",
   lang: "id",
   locale: "id_ID",
-  themeColor: "#0B2545",
+  themeColor: "#F2EEE5",
   ogImage: "/og-default.jpg",
   foundedYear: "2026",
   whatsappNumber: "6285328883511",

@@ -1,6 +1,4 @@
 ---
-import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/inter";
 import "../styles/global.css";
 import { site } from "../config/site";
 import Header from "../components/Header.astro";
@@ -12,7 +10,6 @@ interface Props {
   canonical?: string;
   type?: "website" | "article";
   jsonLd?: unknown;
-  landing?: boolean;
   noindex?: boolean;
   ogImage?: string;
   ogImageAlt?: string;
@@ -26,7 +23,6 @@ const {
   canonical,
   type = "website",
   jsonLd,
-  landing = false,
   noindex = false,
   ogImage: ogImagePath = site.ogImage,
   ogImageAlt = site.name,
@@ -66,7 +62,7 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
-<html lang={site.lang}>
+<html lang={site.lang} data-theme="berkas">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -76,7 +72,7 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1"} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {landing && <link rel="stylesheet" href="/scrollcraft/scrollcraft.css" />}
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <link rel="alternate" hreflang="id" href={canonicalUrl} />
 
     <meta property="og:type" content={type} />
@@ -113,12 +109,31 @@ const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
       ></script>
     )}
   </head>
-  <body class={landing ? "landing" : undefined}>
+  <body>
     <a class="skip-link" href="#main">Lewati ke isi utama</a>
-    {!landing && <Header />}
-    <main id="main">
+    <Header />
+    <main id="main" class="site-main">
       <slot />
     </main>
-    {!landing && <Footer />}
+    <Footer />
+    <script>
+      const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      if ("IntersectionObserver" in window && targets.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-in");
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        );
+        targets.forEach((t) => io.observe(t));
+      } else {
+        targets.forEach((t) => t.classList.add("is-in"));
+      }
+    </script>
   </body>
 </html>

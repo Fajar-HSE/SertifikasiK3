@@ -5,6 +5,7 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="site-footer__inner">
+    <p class="site-footer__brand">{site.name}</p>
     <div class="site-footer__grid">
       <div>
         <h2>Tentang portal</h2>
@@ -12,7 +13,7 @@ const year = new Date().getFullYear();
           {site.name} adalah portal informasi independen. Kami tidak menerbitkan sertifikat, bukan lembaga
           sertifikasi profesi, dan tidak mewakili BNSP atau instansi pemerintah.
         </p>
-        <p style="margin-top:0.8rem">
+        <p style="margin-top:1rem">
           <a href={waLink()} rel={whatsappIsExternal ? "noopener" : undefined} target={whatsappIsExternal ? "_blank" : undefined}>{ctaLabel}</a>
           {' · '}
           <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -33,7 +34,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="site-footer__base">
       <span>© {year} {site.name}. Portal informasi independen.</span>
-      <span>Domain: {site.domain}</span>
+      <span>{site.domain}</span>
       <a href="/disclaimer/">Baca disclaimer lengkap</a>
     </div>
   </div>

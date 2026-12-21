@@ -27,14 +27,14 @@ const daftar: Kredit[] = JSON.parse(raw);
     <div class="page-hero__inner">
       <Breadcrumbs items={[{ label: "Kredit gambar" }]} />
       <p class="eyebrow" style="margin-top:1.5rem">Atribusi</p>
-      <h1>Semua foto mencantumkan pembuat dan lisensinya.</h1>
-      <p>Kami memakai foto stok berlisensi bebas dari Wikimedia Commons dan Flickr. Tidak ada gambar yang dihasilkan oleh model generatif. Setiap berkas diproses ulang untuk penggunaan web.</p>
+      <h1>Asal setiap foto dicatat di sini.</h1>
+      <p>Foto di beranda dan artikel adalah dokumentasi kegiatan pelatihan milik pengelola situs. Foto stok berlisensi bebas dari Wikimedia Commons dan Flickr hanya tersisa pada gambar pratinjau (Open Graph) dan dicantumkan lengkap di bawah. Tidak ada gambar yang dihasilkan oleh model generatif. Setiap berkas diproses ulang untuk penggunaan web.</p>
     </div>
   </section>
 
   <div class="page-body">
     <section class="page-section">
-      <h2>Daftar aset</h2>
+      <h2>Foto stok pada gambar pratinjau</h2>
       <div class="index-list" style="display:block">
         {daftar.map((item) => (
           <article class="faq-item">
@@ -49,7 +49,7 @@ const daftar: Kredit[] = JSON.parse(raw);
     </section>
 
     <section class="page-section note-box">
-      <p><strong>Catatan konteks.</strong> Foto dari arsip lembaga publik dan latihan keselamatan dipakai sebagai ilustrasi konteks pelatihan. Penampilan alat pelindung atau prosedur dalam foto tidak boleh dijadikan petunjuk teknis. Ikuti prosedur dari pemberi kerja dan regulator.</p>
+      <p><strong>Catatan konteks.</strong> Foto dokumentasi dan foto stok dipakai sebagai ilustrasi konteks pelatihan, bukan bukti kelulusan peserta. Penampilan alat pelindung atau prosedur dalam foto tidak boleh dijadikan petunjuk teknis. Ikuti prosedur dari pemberi kerja dan regulator.</p>
     </section>
   </div>
 

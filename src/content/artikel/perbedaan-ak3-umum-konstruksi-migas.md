@@ -4,9 +4,9 @@ description: "Membedakan tiga jalur Ahli K3 berdasarkan lingkungan kerja, fokus 
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Perbandingan"
-hero: "../../assets/img/scaffold-silhouette.jpg"
-heroAlt: "Dua pekerja berada di antara rangka perancah di lokasi konstruksi saat matahari terbit."
-heroCredit: "Mike Steele, CC BY 2.0, Flickr"
+hero: "../../assets/photos/praktik-lapangan-overhead-crane-rigging-k3.jpg"
+heroAlt: "Peserta berhelm putih dan seragam abu-abu berdiri berjajar di bengkel, di depan sebuah kait besar overhead crane."
+heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 
 AK3 Umum, AK3 Konstruksi, dan AK3 Migas sering disebut seolah-olah tiga tingkatan. Itu bukan cara yang tepat. Ketiganya adalah jalur kompetensi dengan lingkungan kerja dan fokus bahaya yang berbeda. Memilihnya seharusnya berdasarkan peran Anda, bukan berdasarkan mana yang tampak paling bergengsi.

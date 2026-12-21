@@ -4,9 +4,9 @@ description: "Perbedaan SMK3 berdasarkan PP 50/2012 dan ISO 45001, cakupan organ
 pubDate: 2026-12-20
 updatedDate: 2026-12-20
 kategori: "Sistem manajemen"
-hero: "../../assets/img/engineer-helmet.jpg"
-heroAlt: "Seorang insinyur mengenakan helm keselamatan di area kerja industri."
-heroCredit: "Wikimedia Commons, lihat rincian di halaman kredit"
+hero: "../../assets/photos/kelas-pelatihan-k3-instruktur-papan-tulis.jpg"
+heroAlt: "Ruang kelas pelatihan: peserta berseragam biru duduk di meja berderet, seorang pengajar berdiri dekat papan tulis di sisi kanan."
+heroCredit: "Dokumentasi kegiatan pelatihan"
 ---
 
 SMK3 dan ISO 45001 sering disebut dalam satu kalimat, seolah-olah keduanya pilihan yang harus dipilih salah satu. Keduanya memang membahas sistem manajemen keselamatan dan kesehatan kerja di organisasi, tetapi titik berangkat dan kedudukan hukumnya berbeda.

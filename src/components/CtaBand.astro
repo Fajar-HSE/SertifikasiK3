@@ -10,11 +10,16 @@ const {
 } = Astro.props;
 ---
 
-<section class="cta-band" aria-label="Hubungi redaksi">
+<section class="cta-band on-ink" aria-label="Hubungi redaksi">
   <div class="cta-band__inner">
-    <p>
-      {text}{" "}<a href={waLink()} rel={whatsappIsExternal ? "noopener" : undefined} target={whatsappIsExternal ? "_blank" : undefined}>{ctaLabel}</a>.
-    </p>
+    <p class="label">Tanya redaksi</p>
+    <p>{text}</p>
+    <a
+      class="btn btn-signal rounded-none"
+      href={waLink()}
+      rel={whatsappIsExternal ? "noopener" : undefined}
+      target={whatsappIsExternal ? "_blank" : undefined}
+    >{ctaLabel}</a>
     <small>{note}</small>
   </div>
 </section>
