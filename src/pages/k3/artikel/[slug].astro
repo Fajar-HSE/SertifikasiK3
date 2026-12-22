@@ -84,7 +84,7 @@ const kataJumlah = (entry.body ?? "").split(/\s+/).filter(Boolean).length;
   <div class="page-body">
     <figure class="figure" style="margin-bottom:2.5rem">
       <Image class="article-hero" src={hero} widths={[640, 960, 1280]} sizes="(min-width: 64rem) 60rem, 100vw" format="webp" loading="eager" fetchpriority="high" alt={entry.data.heroAlt} />
-      <figcaption class="media-caption">Foto: {entry.data.heroCredit}.</figcaption>
+      <figcaption class="media-caption">{entry.data.heroCredit.startsWith("Ilustrasi") ? "" : "Foto: "}{entry.data.heroCredit}.</figcaption>
     </figure>
 
     <article class="prose">
