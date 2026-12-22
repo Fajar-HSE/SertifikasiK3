@@ -5,6 +5,8 @@ const artikel = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/artikel" }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    // Judul pendek untuk tag <title> dan kartu bagikan. Bila kosong, pakai title.
+    seoTitle: z.string().optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
