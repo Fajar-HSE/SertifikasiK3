@@ -1,0 +1,60 @@
+name: Kirim URL ke Bing (IndexNow)
+
+# Jalan otomatis saat artikel baru atau berubah masuk ke main.
+# Skrip menunggu sampai artikel muncul di sitemap live, lalu mengirim URL-nya.
+# Bisa juga dijalankan manual dari tab Actions (pilih "recent" atau "all").
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/artikel/**"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "recent = URL 3 hari terakhir, all = semua URL di sitemap"
+        type: choice
+        options: [recent, all]
+        default: recent
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  kirim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cari artikel yang berubah
+        id: berubah
+        if: github.event_name == 'push'
+        run: |
+          before="${{ github.event.before }}"
+          if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
+            files=$(git ls-files 'src/content/artikel/*.md')
+          else
+            files=$(git diff --name-only --diff-filter=AM "$before" "${{ github.sha }}" -- 'src/content/artikel/*.md')
+          fi
+          slugs=$(for f in $files; do basename "$f" .md; done | paste -sd, -)
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          echo "Artikel berubah: ${slugs:-tidak ada}"
+
+      - name: Kirim ke IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            node scripts/indexnow.mjs --mode "${{ inputs.mode }}"
+          else
+            node scripts/indexnow.mjs --mode recent --expect "${{ steps.berubah.outputs.slugs }}"
+          fi
