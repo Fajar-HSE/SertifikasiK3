@@ -5,9 +5,9 @@ description: "Perusahaan wajib SMK3 bila punya 100 pekerja atau lebih, atau berp
 pubDate: 2026-12-22
 updatedDate: 2026-12-22
 kategori: "Dasar Hukum"
-hero: "../../assets/photos/sesi-materi-pelatihan-k3-peserta-berlaptop.jpg"
-heroAlt: "Instruktur berbatik memberi materi di depan kelas pelatihan K3, peserta duduk di meja berderet dengan laptop dan modul"
-heroCredit: "Dokumentasi kegiatan pelatihan"
+hero: "../../assets/img/artikel/wajib-smk3-100-pekerja-bahaya-tinggi-header.webp"
+heroAlt: "Petugas K3 berompi oranye dan rekannya berhelm memeriksa daftar periksa di lantai pabrik untuk menilai kewajiban SMK3 perusahaan"
+heroCredit: "Ilustrasi fotorealistis buatan AI"
 ---
 
 Perusahaan wajib menerapkan SMK3 bila mempekerjakan paling sedikit 100 orang atau memiliki tingkat potensi bahaya tinggi. Satu syarat saja sudah cukup.
