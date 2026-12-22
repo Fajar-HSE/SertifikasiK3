@@ -4,9 +4,9 @@ description: "Kewajiban K3 perusahaan menurut UU 27/2026: SMK3, Komite K3 atau P
 pubDate: 2026-12-22
 updatedDate: 2026-12-22
 kategori: "Dasar Hukum"
-hero: "../../assets/photos/foto-bersama-kunjungan-lapangan-pabrik.jpg"
-heroAlt: "Peserta kunjungan lapangan berhelm kuning dan berseragam biru berpose bersama di jalur pipa sebuah pabrik, cerobong beruap tampak di kejauhan"
-heroCredit: "Dokumentasi kegiatan pelatihan"
+hero: "../../assets/img/artikel/kewajiban-k3-perusahaan-industri-header.webp"
+heroAlt: "Dua petugas berseragam dan berhelm keselamatan melakukan inspeksi K3 di area pabrik industri"
+heroCredit: "Ilustrasi fotorealistis buatan AI"
 ---
 
 Penulis dan peninjau: Dwi Atmaja Fajariyanto, [Redaksi SertifikasiK3](https://sertifikasik3.my.id/redaksi/). Tidak ada peninjau terpisah. Terbit 22 Desember 2026. Diperbarui 22 Desember 2026.
