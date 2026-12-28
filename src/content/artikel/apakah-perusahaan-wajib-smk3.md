@@ -152,4 +152,6 @@ Panduan ini ditulis dari naskah primer: <a href="https://jdih.kemnaker.go.id/ass
 
 ## Tentang Training Jogja
 
+<p class="operator-logo"><a href="https://training-jogja.com" rel="noopener" target="_blank"><img src="/logo-training-jogja.svg" alt="Logo Training Jogja" width="204" height="53" loading="lazy" decoding="async"></a></p>
+
 SertifikasiK3 adalah portal informasi yang dikelola Training Jogja. Training Jogja menyelenggarakan pelatihan K3 secara terpisah dari portal ini dan bermitra dengan LSP serta penyelenggara lain. Portal ini tidak menerbitkan sertifikat dan bukan LSP. Sertifikat kompetensi K3 diterbitkan oleh LSP berlisensi BNSP. Penjelasan di portal ditulis dari naskah regulasi dan kanal resmi, bukan dari materi penawaran. Pertanyaan: <a href="https://wa.me/6285328883511" target="_blank" rel="nofollow noopener noreferrer">WhatsApp 0853 2888 3511</a> atau halaman [kontak](https://sertifikasik3.my.id/kontak/). Alamat: Jl. Patangpuluhan No. 26A, Wirobrajan, Yogyakarta.
